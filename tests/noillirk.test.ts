@@ -16,12 +16,16 @@ import { noillirkVerifier } from '../src/lib/daily/verify'
 import {
   cleanNoillirkText,
   computeNoillirkRemainingMs,
+  formatNoillirkCoverageSummary,
+  formatNoillirkEditionCoverageNotice,
+  formatNoillirkUnverifiedGuessError,
   isValidNoillirkGuess,
   matchNoillirkAnswer,
   NOILLIRK_MAX_ANSWER_LENGTH,
   NOILLIRK_MAX_POINTS,
   NOILLIRK_ROUND_MS,
   noillirkAltitude,
+  noillirkEditionBandStatus,
   noillirkEditionCoverage,
   noillirkFormatAltitude,
   noillirkPeople,
@@ -2547,4 +2551,417 @@ test('Noillirk requires 10 scorable rounds in published order, rejects partial/m
     score: 120,
     stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-10-15', puzzleId: '1' },
   })
+})
+
+test('Noillirk upgrades top-five archives to a verified 10-entry results board, preserves old boardVersion replays, and leaves mismatched prompt IDs intact', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  // Archive with 5 `top` entries per prompt (like Daily #1/#47) before the 10-entry results board arrives.
+  const top5Archive = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 72,
+    sourceDate: '2026-12-25',
+    sourceUrl: 'https://crowdict.com/archive/72',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        id: `t5-${idx}`,
+        text: p.text,
+        top: p.board!.slice(0, 5).map((entry, rIdx) => ({
+          name: entry.canonical,
+          count: 500 - rIdx * 50,
+          share: 50 - rIdx * 5,
+        })),
+        once: null,
+      })),
+    },
+  }
+  // Archive with 5 `board` entries per prompt (only ranks 1-5) on a separate date.
+  const board5Archive = {
+    ...top5Archive,
+    editionId: 73,
+    sourceDate: '2026-12-26',
+    sourceUrl: 'https://crowdict.com/archive/73',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        id: `b5-${idx}`,
+        text: p.text,
+        board: p.board!.slice(0, 5),
+        once: null,
+      })),
+    },
+  }
+
+  const rawTop5Version = crowdictBoardVersion(top5Archive.payload.prompts)
+  const rawBoard5Version = crowdictBoardVersion(board5Archive.payload.prompts)
+
+  let resultsMode: 'top5-with-once' | 'full-10' | 'mismatched-one' | 'mismatched-all' = 'top5-with-once'
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-25.json')) return Response.json(top5Archive)
+    if (url.endsWith('/crowdict/2026-12-26.json')) return Response.json(board5Archive)
+    if (url.endsWith('/api/results/2026-12-25')) {
+      if (resultsMode === 'top5-with-once') {
+        return Response.json({
+          date: '2026-12-25',
+          number: 72,
+          players: 95000,
+          prompts: top5Archive.payload.prompts.map((p, idx) => ({
+            ...p,
+            once: idx === 0 ? 'Rare Sample' : null,
+          })),
+        })
+      }
+      if (resultsMode === 'mismatched-one') {
+        return Response.json({
+          date: '2026-12-25',
+          number: 72,
+          players: 100000,
+          prompts: todayPuzzle.prompts.map((p, idx) => ({
+            id: idx === 0 ? 'wrong-prompt-id' : `t5-${idx}`,
+            text: p.text,
+            board: p.board,
+          })),
+        })
+      }
+      if (resultsMode === 'mismatched-all') {
+        return Response.json({
+          date: '2026-12-25',
+          number: 72,
+          players: 100000,
+          prompts: todayPuzzle.prompts.map((p, idx) => ({
+            id: `other-${idx}`,
+            text: p.text,
+            board: p.board,
+          })),
+        })
+      }
+      return Response.json({
+        date: '2026-12-25',
+        number: 72,
+        players: 100000,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `t5-${idx}`,
+          text: p.text,
+          board: p.board,
+          crowd: p.crowd,
+          others: p.others,
+        })),
+      })
+    }
+    if (url.endsWith('/api/results/2026-12-26')) {
+      return Response.json({
+        date: '2026-12-26',
+        number: 73,
+        players: 100000,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `b5-${idx}`,
+          text: p.text,
+          board: p.board,
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  // 1. Issue a run while only top-5 results are live.
+  clearNoillirkVersionCache()
+  resultsMode = 'top5-with-once'
+  const earlyLoaded = await noillirkForDay('2026-12-25')
+  assert.equal(noillirkPromptCoverage(earlyLoaded.prompts[0]!).boardEntries, 5)
+  assert.equal(noillirkPromptCoverage(earlyLoaded.prompts[0]!).top10Entries, 0)
+
+  // 2. When a matching 10-entry results board arrives, fresh loads upgrade all 10 entries per prompt.
+  clearNoillirkVersionCache()
+  resultsMode = 'full-10'
+  const upgraded = await noillirkForDay('2026-12-25')
+  assert.notEqual(upgraded.boardVersion, rawTop5Version)
+  assert.notEqual(upgraded.boardVersion, earlyLoaded.boardVersion)
+  for (const prompt of upgraded.prompts) {
+    const cov = noillirkPromptCoverage(prompt)
+    assert.equal(cov.boardEntries, 10)
+    assert.equal(cov.top5Entries, 5)
+    assert.equal(cov.top10Entries, 5)
+    assert.equal(cov.hasTop10, true)
+  }
+
+  // Rank 6 (first band-1 entry) scores 25 x round multiplier on fresh replay and server verifier.
+  const rank6Round0 = todayPuzzle.prompts[0]!.board!.find((b) => b.band === 1)!.canonical
+  const rank6Round2 = todayPuzzle.prompts[2]!.board!.find((b) => b.band === 1)!.canonical
+  const rank6Round5 = todayPuzzle.prompts[5]!.board!.find((b) => b.band === 1)!.canonical
+  const rank6Round8 = todayPuzzle.prompts[8]!.board!.find((b) => b.band === 1)!.canonical
+  const rank6Answers: (string | null)[] = [
+    rank6Round0,
+    null,
+    rank6Round2,
+    null,
+    null,
+    rank6Round5,
+    null,
+    null,
+    rank6Round8,
+    null,
+  ]
+  const freshClient = replayNoillirk(upgraded, rank6Answers, 2)
+  assert.notEqual(typeof freshClient, 'string')
+  if (typeof freshClient !== 'string') {
+    assert.equal(freshClient.rounds[0]!.points, 25)
+    assert.equal(freshClient.rounds[2]!.points, 50)
+    assert.equal(freshClient.rounds[5]!.points, 75)
+    assert.equal(freshClient.rounds[8]!.points, 100)
+    assert.equal(freshClient.score, 250)
+  }
+  clearNoillirkVersionCache()
+  const freshServer = await noillirkVerifier.check(
+    '2026-12-25',
+    noillirkVerifier.moves.parse({
+      answers: rank6Answers,
+      boardVersion: upgraded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof freshServer === 'object' ? freshServer.score : -1, 250)
+
+  // 3. Previously issued boardVersions (both raw top-5 and early top-5-with-once) still replay rank 6 at 0 points.
+  clearNoillirkVersionCache()
+  const rawReplayed = await noillirkVerifier.check(
+    '2026-12-25',
+    noillirkVerifier.moves.parse({
+      answers: rank6Answers,
+      boardVersion: rawTop5Version,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof rawReplayed === 'object' ? rawReplayed.score : -1, 0)
+
+  clearNoillirkVersionCache()
+  const earlyReplayed = await noillirkVerifier.check(
+    '2026-12-25',
+    noillirkVerifier.moves.parse({
+      answers: rank6Answers,
+      boardVersion: earlyLoaded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof earlyReplayed === 'object' ? earlyReplayed.score : -1, 0)
+
+  // 4. A 5-entry `board` archive also upgrades to 10 scorable entries when 10-entry results arrive.
+  clearNoillirkVersionCache()
+  const upgradedBoard5 = await noillirkForDay('2026-12-26')
+  assert.notEqual(upgradedBoard5.boardVersion, rawBoard5Version)
+  assert.equal(noillirkPromptCoverage(upgradedBoard5.prompts[0]!).boardEntries, 10)
+  const board5Rank6 = await noillirkVerifier.check(
+    '2026-12-26',
+    noillirkVerifier.moves.parse({
+      answers: rank6Answers,
+      boardVersion: upgradedBoard5.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof board5Rank6 === 'object' ? board5Rank6.score : -1, 250)
+
+  // 5. Mismatched prompt IDs leave the archive intact (both partial mismatch and full mismatch).
+  clearNoillirkVersionCache()
+  resultsMode = 'mismatched-one'
+  const partialMismatch = await noillirkForDay('2026-12-25')
+  assert.equal(noillirkPromptCoverage(partialMismatch.prompts[0]!).boardEntries, 5)
+  assert.equal(noillirkPromptCoverage(partialMismatch.prompts[0]!).top10Entries, 0)
+  assert.equal(scoreNoillirkRound(partialMismatch.prompts[0]!, 0, rank6Round0).points, 0)
+  assert.equal(noillirkPromptCoverage(partialMismatch.prompts[2]!).boardEntries, 10)
+
+  clearNoillirkVersionCache()
+  resultsMode = 'mismatched-all'
+  const fullMismatch = await noillirkForDay('2026-12-25')
+  assert.equal(fullMismatch.boardVersion, rawTop5Version)
+  assert.ok(fullMismatch.prompts.every((p) => noillirkPromptCoverage(p).boardEntries === 5))
+})
+
+test('Noillirk reports partial, missing, and complete coverage separately across partial, mixed, and short boards', () => {
+  // 1. Synthetic edition with only 1 top-five entry and 1 rank 6-10 entry per prompt must NOT claim "ranks 1–10 verified".
+  const sparseSyntheticPrompts = Array.from({ length: 10 }, (_, idx) => ({
+    id: `sparse-${idx}`,
+    text: `Sparse prompt ${idx}`,
+    board: [
+      { aid: 1, canonical: `Top1-${idx}`, band: 4 as const },
+      { aid: 6, canonical: `Rank6-${idx}`, band: 1 as const },
+    ],
+  }))
+  const sparsePromptCov = noillirkPromptCoverage(sparseSyntheticPrompts[0]!)
+  assert.equal(sparsePromptCov.complete, false)
+  assert.equal(sparsePromptCov.hasTop10, false)
+  assert.equal(sparsePromptCov.top5Status, 'partial')
+  assert.equal(sparsePromptCov.top10Status, 'partial')
+  assert.equal(sparsePromptCov.offBoardStatus, 'missing')
+  assert.deepEqual(sparsePromptCov.bandStatus, {
+    0: 'missing',
+    1: 'partial',
+    2: 'missing',
+    3: 'missing',
+    4: 'complete',
+  })
+
+  const sparseEditionCov = noillirkEditionCoverage(sparseSyntheticPrompts)
+  assert.equal(sparseEditionCov.complete, false)
+  assert.equal(sparseEditionCov.hasTop10, false)
+  assert.equal(sparseEditionCov.top5Prompts, 0)
+  assert.equal(sparseEditionCov.top10Prompts, 0)
+  assert.equal(sparseEditionCov.top5Status, 'partial')
+  assert.equal(sparseEditionCov.top10Status, 'partial')
+  assert.equal(sparseEditionCov.offBoardStatus, 'missing')
+
+  const sparseNotice = formatNoillirkEditionCoverageNotice(sparseEditionCov)
+  assert.ok(sparseNotice)
+  assert.ok(!sparseNotice.includes('ranks 1–10'))
+  assert.ok(!sparseNotice.includes('verifies ranks 1–5'))
+  assert.ok(sparseNotice.includes('partial coverage of ranks 1–5 (50–100 pts) and ranks 6–10 (Top 10, 25 pts)'))
+  assert.deepEqual(noillirkEditionBandStatus(4, sparseEditionCov), { status: 'verified', suffix: null })
+  assert.deepEqual(noillirkEditionBandStatus(3, sparseEditionCov), { status: 'missing', suffix: 'missing' })
+  assert.deepEqual(noillirkEditionBandStatus(2, sparseEditionCov), { status: 'missing', suffix: 'missing' })
+  assert.deepEqual(noillirkEditionBandStatus(1, sparseEditionCov), {
+    status: 'partial',
+    suffix: 'ranks 6–10 partial',
+  })
+  assert.deepEqual(noillirkEditionBandStatus(0, sparseEditionCov), { status: 'missing', suffix: 'not published' })
+
+  const sparseRetry = formatNoillirkUnverifiedGuessError('Guess', 2, sparsePromptCov)
+  assert.ok(!sparseRetry.includes('ranks 1–10'))
+  assert.ok(sparseRetry.includes('2 confirmed answers (partial ranks 1–5, partial ranks 6–10)'))
+  assert.ok(sparseRetry.includes('remaining ranks 1–5 (50–100 pts)'))
+  assert.ok(sparseRetry.includes('remaining ranks 6–10 (25 pts)'))
+
+  // 2. Real Daily #1 shape (5 ranked answers + 1 off-board sample per prompt) reports verified 1-5, missing 6-10, partial off-board.
+  const daily1ShapePrompts = Array.from({ length: 10 }, (_, idx) => ({
+    id: `d1-${idx}`,
+    text: `Daily 1 prompt ${idx}`,
+    top: [
+      { name: `A1-${idx}`, count: 1000, share: 70 },
+      { name: `A2-${idx}`, count: 100, share: 10 },
+      { name: `A3-${idx}`, count: 80, share: 8 },
+      { name: `A4-${idx}`, count: 50, share: 5 },
+      { name: `A5-${idx}`, count: 20, share: 2 },
+    ],
+    once: `Sample-${idx}`,
+  }))
+  const daily1Cov = noillirkEditionCoverage(daily1ShapePrompts)
+  assert.equal(daily1Cov.top5Status, 'complete')
+  assert.equal(daily1Cov.top10Status, 'missing')
+  assert.equal(daily1Cov.offBoardStatus, 'partial')
+  assert.equal(daily1Cov.hasTop10, false)
+  assert.equal(daily1Cov.offBoardEntries, 10)
+  assert.deepEqual(noillirkEditionBandStatus(1, daily1Cov), { status: 'missing', suffix: 'ranks 6–10 missing' })
+  assert.deepEqual(noillirkEditionBandStatus(0, daily1Cov), { status: 'partial', suffix: '10 confirmed' })
+
+  // 3. Mixed boards (5 prompts with 10 entries + 5 prompts with top-5 only) report partial ranks 6-10.
+  const mixedPrompts = todayPuzzle.prompts.map((p, idx) => (idx < 5 ? p : { ...p, board: p.board!.slice(0, 5) }))
+  const mixedCov = noillirkEditionCoverage(mixedPrompts)
+  assert.equal(mixedCov.top5Status, 'complete')
+  assert.equal(mixedCov.top10Status, 'partial')
+  assert.equal(mixedCov.top5Prompts, 10)
+  assert.equal(mixedCov.top10Prompts, 5)
+  assert.equal(mixedCov.hasTop10, false)
+  assert.deepEqual(noillirkEditionBandStatus(1, mixedCov), { status: 'partial', suffix: 'ranks 6–10 partial' })
+  const mixedNotice = formatNoillirkEditionCoverageNotice(mixedCov)
+  assert.ok(mixedNotice)
+  assert.ok(mixedNotice.includes('verifies ranks 1–5 (50–100 pts) with partial ranks 6–10 (Top 10, 25 pts)'))
+
+  // 4. Short boards with confirmed completeness (e.g. distinct <= 4 or distinct = 7) report complete coverage across all bands.
+  const shortComplete4 = {
+    id: 'short-4',
+    text: 'Short 4 prompt',
+    distinct: 4,
+    board: [
+      { aid: 1, canonical: 'One', band: 4 as const },
+      { aid: 2, canonical: 'Two', band: 3 as const },
+      { aid: 3, canonical: 'Three', band: 3 as const },
+      { aid: 4, canonical: 'Four', band: 2 as const },
+    ],
+    accepted: [] as string[],
+    acceptedComplete: true,
+  }
+  const shortComplete7 = {
+    id: 'short-7',
+    text: 'Short 7 prompt',
+    distinct: 7,
+    board: [
+      { aid: 1, canonical: 'One', band: 4 as const },
+      { aid: 2, canonical: 'Two', band: 3 as const },
+      { aid: 3, canonical: 'Three', band: 3 as const },
+      { aid: 4, canonical: 'Four', band: 2 as const },
+      { aid: 5, canonical: 'Five', band: 2 as const },
+      { aid: 6, canonical: 'Six', band: 1 as const },
+      { aid: 7, canonical: 'Seven', band: 1 as const },
+    ],
+    accepted: [] as string[],
+    acceptedComplete: true,
+  }
+  for (const shortPrompt of [shortComplete4, shortComplete7]) {
+    const cov = noillirkPromptCoverage(shortPrompt)
+    assert.equal(cov.complete, true)
+    assert.equal(cov.hasTop10, true)
+    assert.equal(cov.top5Status, 'complete')
+    assert.equal(cov.top10Status, 'complete')
+    assert.equal(cov.offBoardStatus, 'complete')
+  }
+  const shortEditionCov = noillirkEditionCoverage(
+    Array.from({ length: 10 }, (_, idx) => ({ ...(idx % 2 === 0 ? shortComplete4 : shortComplete7), id: `sc-${idx}` })),
+  )
+  assert.equal(shortEditionCov.complete, true)
+  assert.equal(shortEditionCov.hasTop10, true)
+  assert.equal(formatNoillirkEditionCoverageNotice(shortEditionCov), null)
+  for (const bandId of [0, 1, 2, 3, 4] as const) {
+    assert.deepEqual(noillirkEditionBandStatus(bandId, shortEditionCov), { status: 'verified', suffix: null })
+  }
+
+  // Without confirmed completeness, a 4-entry board stays partial on ranks 1-5 and missing on ranks 6-10.
+  const unconfirmedShort4 = { ...shortComplete4, acceptedComplete: false }
+  const unconfirmedShortCov = noillirkPromptCoverage(unconfirmedShort4)
+  assert.equal(unconfirmedShortCov.complete, false)
+  assert.equal(unconfirmedShortCov.hasTop10, false)
+  assert.equal(unconfirmedShortCov.top5Status, 'partial')
+  assert.equal(unconfirmedShortCov.top10Status, 'missing')
+
+  assert.equal(formatNoillirkCoverageSummary(shortEditionCov), 'All accepted answers verified')
+  assert.equal(formatNoillirkCoverageSummary(daily1Cov), 'Ranks 1–5 verified · 6–10 missing · 10 off-board confirmed')
+  assert.equal(formatNoillirkCoverageSummary(mixedCov), 'Ranks 1–5 verified · 6–10 partial · off-board missing')
+  assert.equal(formatNoillirkCoverageSummary(sparseEditionCov), 'Ranks 1–5 partial · 6–10 partial · off-board missing')
 })

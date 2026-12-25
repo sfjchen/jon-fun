@@ -97,11 +97,17 @@ function isAcceptedComplete(prompt: CrowdictPrompt): boolean {
 
 /**
  * Enriches a sheet from Crowdict's next-day /api/results/<date> endpoint.
- * Fills empty prompt-only sheets in full, or attaches confirmed off-board `once` and `accepted` entries onto captured boards.
+ * Fills empty prompt-only sheets in full, upgrades partial/top-5 boards when a fuller results board is available,
+ * and attaches confirmed off-board `once` and `accepted` entries onto captured boards.
  */
 async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<CrowdictEdition> {
   const promptOnly = isPromptOnlyEdition(parsed)
-  const needsEnrichment = parsed.prompts.some((p) => p.once === undefined || !isAcceptedComplete(p))
+  const needsEnrichment = parsed.prompts.some(
+    (p) =>
+      p.once === undefined ||
+      !isAcceptedComplete(p) ||
+      (!p.board?.length && Boolean(p.top?.length) && (typeof p.distinct !== 'number' || p.distinct > p.top!.length)),
+  )
   if (!promptOnly && !needsEnrichment) return parsed
 
   const res = await fetch(`https://crowdict.com/api/results/${day}`, {
@@ -123,8 +129,21 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
   const prompts = parsed.prompts.map((p) => {
     const match = byId.get(p.id)
     if (!match) return p
+    const existingBoard = p.board ?? []
+    const existingBoardRanked = existingBoard.filter((entry) => entry.band > 0).length
+    const existingRanked = existingBoard.length > 0 ? existingBoardRanked : (p.top?.length ?? 0)
+    const matchBoard = match.board ?? []
+    const matchBoardRanked = matchBoard.filter((entry) => entry.band > 0).length
     const needsBoardData = !p.board?.length && !p.top?.length
-    const attachBoard = needsBoardData && Boolean(match.board?.length)
+    const upgradesBoard =
+      matchBoard.length > 0 &&
+      (existingBoard.length === 0
+        ? matchBoardRanked > (p.top?.length ?? 0) ||
+          matchBoard.length > (p.top?.length ?? 0) ||
+          matchBoard.some((entry) => entry.band === 1)
+        : matchBoardRanked > existingRanked ||
+          (matchBoardRanked >= existingRanked && matchBoard.length > existingBoard.length))
+    const attachBoard = (needsBoardData || upgradesBoard) && Boolean(match.board?.length)
     const attachTop = needsBoardData && !attachBoard && Boolean(match.top?.length)
     const attachCrowd = attachBoard && Boolean(match.crowd?.length)
     const attachOthers = attachBoard && match.others !== undefined

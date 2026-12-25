@@ -471,6 +471,8 @@ export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[
   return entries
 }
 
+export type NoillirkCoverageStatus = 'complete' | 'partial' | 'missing'
+
 export interface NoillirkPromptCoverage {
   complete: boolean
   totalEntries: number
@@ -478,6 +480,10 @@ export interface NoillirkPromptCoverage {
   top5Entries: number
   top10Entries: number
   hasTop10: boolean
+  top5Status: NoillirkCoverageStatus
+  top10Status: NoillirkCoverageStatus
+  offBoardStatus: NoillirkCoverageStatus
+  bandStatus: Record<NoillirkBand, NoillirkCoverageStatus>
   offBoardEntries: number
   hasAcceptedList: boolean
 }
@@ -488,34 +494,93 @@ export interface NoillirkEditionCoverage {
   totalPrompts: number
   totalEntries: number
   boardEntries: number
+  top5Prompts: number
   top10Prompts: number
   hasTop10: boolean
+  top5Status: NoillirkCoverageStatus
+  top10Status: NoillirkCoverageStatus
+  offBoardStatus: NoillirkCoverageStatus
+  bandStatus: Record<NoillirkBand, NoillirkCoverageStatus>
   offBoardEntries: number
+}
+
+const NOILLIRK_TOP10_SLOT_COUNT = 5
+
+/** Aggregates per-prompt or per-band coverage states across an edition without collapsing partial into complete or missing. */
+function aggregateCoverageStatus(statuses: readonly NoillirkCoverageStatus[]): NoillirkCoverageStatus {
+  if (statuses.length === 0) return 'missing'
+  if (statuses.every((s) => s === 'complete')) return 'complete'
+  if (statuses.every((s) => s === 'missing')) return 'missing'
+  return 'partial'
 }
 
 /**
  * Summarizes how complete the local accepted-answer list is for one prompt.
- * Tracks ranks 1-5, ranks 6-10 (Top 10), and confirmed off-board entries separately,
- * and returns `complete: true` only when explicit `acceptedComplete: true` evidence is present.
+ * Tracks ranks 1-5, ranks 6-10 (Top 10), and confirmed off-board entries separately as complete, partial, or missing,
+ * and returns `complete: true` (and `hasTop10: true` on short boards) only when explicit `acceptedComplete: true` evidence is present.
  */
 export function noillirkPromptCoverage(prompt: CrowdictPrompt): NoillirkPromptCoverage {
   const entries = noillirkPromptBoard(prompt)
-  const offBoardEntries = entries.filter((entry) => entry.band === 0).length
-  const top10Entries = entries.filter((entry) => entry.band === 1).length
-  const top5Entries = entries.filter((entry) => entry.band >= 2).length
+  const bandCounts: Record<NoillirkBand, number> = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 }
+  for (const entry of entries) {
+    bandCounts[entry.band] += 1
+  }
+  const offBoardEntries = bandCounts[0]
+  const top10Entries = bandCounts[1]
+  const top5Entries = bandCounts[2] + bandCounts[3] + bandCounts[4]
   const boardEntries = top5Entries + top10Entries
   const rawAccepted = (prompt as { accepted?: unknown }).accepted
   const hasAcceptedList = Array.isArray(rawAccepted)
   const explicitComplete = (prompt as { acceptedComplete?: unknown }).acceptedComplete === true
   const distinctCovered = typeof prompt.distinct !== 'number' || entries.length >= prompt.distinct
-  const hasTop10 = top10Entries > 0 || (explicitComplete && hasAcceptedList && distinctCovered && boardEntries > 0)
+  const complete = explicitComplete && hasAcceptedList && entries.length > 0 && distinctCovered
+
+  let top5Status: NoillirkCoverageStatus
+  let top10Status: NoillirkCoverageStatus
+  let offBoardStatus: NoillirkCoverageStatus
+  let bandStatus: Record<NoillirkBand, NoillirkCoverageStatus>
+
+  if (complete) {
+    const rankedStatus: NoillirkCoverageStatus = boardEntries > 0 ? 'complete' : 'missing'
+    top5Status = rankedStatus
+    top10Status = rankedStatus
+    offBoardStatus = 'complete'
+    bandStatus = {
+      0: 'complete',
+      1: rankedStatus,
+      2: rankedStatus,
+      3: rankedStatus,
+      4: rankedStatus,
+    }
+  } else {
+    top5Status =
+      top5Entries === 0
+        ? 'missing'
+        : bandCounts[4] >= 1 && bandCounts[3] >= 2 && bandCounts[2] >= 2
+          ? 'complete'
+          : 'partial'
+    top10Status = top10Entries === 0 ? 'missing' : top10Entries >= NOILLIRK_TOP10_SLOT_COUNT ? 'complete' : 'partial'
+    offBoardStatus = offBoardEntries > 0 ? 'partial' : 'missing'
+    bandStatus = {
+      0: offBoardStatus,
+      1: top10Status,
+      2: bandCounts[2] >= 2 ? 'complete' : bandCounts[2] > 0 ? 'partial' : 'missing',
+      3: bandCounts[3] >= 2 ? 'complete' : bandCounts[3] > 0 ? 'partial' : 'missing',
+      4: bandCounts[4] >= 1 ? 'complete' : 'missing',
+    }
+  }
+
   return {
-    complete: explicitComplete && hasAcceptedList && entries.length > 0 && distinctCovered,
+    complete,
     totalEntries: entries.length,
     boardEntries,
     top5Entries,
     top10Entries,
-    hasTop10,
+    hasTop10: top10Status === 'complete',
+    top5Status,
+    top10Status,
+    offBoardStatus,
+    bandStatus,
     offBoardEntries,
     hasAcceptedList,
   }
@@ -526,26 +591,206 @@ export function noillirkEditionCoverage(prompts: readonly CrowdictPrompt[]): Noi
   let incompletePrompts = 0
   let totalEntries = 0
   let boardEntries = 0
+  let top5Prompts = 0
   let top10Prompts = 0
   let offBoardEntries = 0
-  for (const prompt of prompts) {
-    const cov = noillirkPromptCoverage(prompt)
+  const promptCoverages = prompts.map((prompt) => noillirkPromptCoverage(prompt))
+
+  for (const cov of promptCoverages) {
     if (!cov.complete) incompletePrompts += 1
+    if (cov.top5Status === 'complete') top5Prompts += 1
     if (cov.hasTop10) top10Prompts += 1
     totalEntries += cov.totalEntries
     boardEntries += cov.boardEntries
     offBoardEntries += cov.offBoardEntries
   }
+
+  const top5Status = aggregateCoverageStatus(promptCoverages.map((cov) => cov.top5Status))
+  const top10Status = aggregateCoverageStatus(promptCoverages.map((cov) => cov.top10Status))
+  const offBoardStatus = aggregateCoverageStatus(promptCoverages.map((cov) => cov.offBoardStatus))
+  const bandStatus: Record<NoillirkBand, NoillirkCoverageStatus> = {
+    0: aggregateCoverageStatus(promptCoverages.map((cov) => cov.bandStatus[0])),
+    1: aggregateCoverageStatus(promptCoverages.map((cov) => cov.bandStatus[1])),
+    2: aggregateCoverageStatus(promptCoverages.map((cov) => cov.bandStatus[2])),
+    3: aggregateCoverageStatus(promptCoverages.map((cov) => cov.bandStatus[3])),
+    4: aggregateCoverageStatus(promptCoverages.map((cov) => cov.bandStatus[4])),
+  }
+
   return {
     complete: prompts.length > 0 && incompletePrompts === 0,
     incompletePrompts,
     totalPrompts: prompts.length,
     totalEntries,
     boardEntries,
+    top5Prompts,
     top10Prompts,
-    hasTop10: prompts.length > 0 && top10Prompts === prompts.length,
+    hasTop10: prompts.length > 0 && top10Status === 'complete',
+    top5Status,
+    top10Status,
+    offBoardStatus,
+    bandStatus,
     offBoardEntries,
   }
+}
+
+/** Joins human-readable phrases with commas and `and` for coverage disclosures. */
+function joinPhrases(parts: readonly string[]): string {
+  if (parts.length <= 1) return parts[0] ?? ''
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`
+  return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`
+}
+
+/** Describes whether one scoring band is verified, partially sampled, or missing in the loaded archive. */
+export function noillirkEditionBandStatus(
+  bandId: NoillirkBand,
+  cov: NoillirkEditionCoverage,
+): { status: 'verified' | 'partial' | 'missing'; suffix: string | null } {
+  const status = cov.bandStatus[bandId]
+  if (status === 'complete') return { status: 'verified', suffix: null }
+  if (bandId === 0) {
+    if (status === 'partial') {
+      return {
+        status: 'partial',
+        suffix: cov.offBoardEntries > 0 ? `${cov.offBoardEntries} confirmed` : 'partial',
+      }
+    }
+    return { status: 'missing', suffix: 'not published' }
+  }
+  if (bandId === 1) {
+    return status === 'partial'
+      ? { status: 'partial', suffix: 'ranks 6–10 partial' }
+      : { status: 'missing', suffix: 'ranks 6–10 missing' }
+  }
+  return status === 'partial' ? { status: 'partial', suffix: 'partial' } : { status: 'missing', suffix: 'missing' }
+}
+
+/** Formats a 1-line coverage limits summary for the collapsed scoring disclosure on the start screen. */
+export function formatNoillirkCoverageSummary(cov: NoillirkEditionCoverage): string {
+  if (cov.complete) return 'All accepted answers verified'
+  const parts: string[] = []
+  if (cov.top5Status === 'complete' && cov.top10Status === 'complete') {
+    parts.push('Ranks 1–10 verified')
+  } else {
+    if (cov.top5Status === 'complete') parts.push('Ranks 1–5 verified')
+    else if (cov.top5Status === 'partial') parts.push('Ranks 1–5 partial')
+    else parts.push('Ranks 1–5 missing')
+
+    if (cov.top10Status === 'complete') parts.push('6–10 verified')
+    else if (cov.top10Status === 'partial') parts.push('6–10 partial')
+    else parts.push('6–10 missing')
+  }
+  if (cov.offBoardStatus === 'complete') {
+    parts.push('off-board verified')
+  } else if (cov.offBoardEntries > 0) {
+    parts.push(`${cov.offBoardEntries} off-board confirmed`)
+  } else {
+    parts.push('off-board missing')
+  }
+  return parts.join(' · ')
+}
+
+/** Formats the landing-screen coverage disclosure for partial Crowdict archives, or null when complete. */
+export function formatNoillirkEditionCoverageNotice(cov: NoillirkEditionCoverage): string | null {
+  if (cov.complete) return null
+  const offNote =
+    cov.offBoardStatus === 'complete'
+      ? ' plus all off-board answers (10 pts)'
+      : cov.offBoardEntries > 0
+        ? ` plus ${cov.offBoardEntries} confirmed off-board ${cov.offBoardEntries === 1 ? 'answer' : 'answers'} (10 pts)`
+        : ''
+  if (cov.top5Status === 'complete' && cov.top10Status === 'complete') {
+    return `Local archive verifies ranks 1–10 (25–100 pts)${offNote} — Crowdict's full off-board list (10 pts) isn't published.`
+  }
+  if (cov.top5Status === 'complete' && cov.top10Status === 'missing') {
+    return (
+      `Local archive verifies ranks 1–5 (50–100 pts)${offNote}` +
+      ` — ranks 6–10 (Top 10, 25 pts) and Crowdict's full off-board list (10 pts) aren't published.`
+    )
+  }
+  const missingOff = cov.offBoardStatus === 'complete' ? [] : ["Crowdict's full off-board list (10 pts)"]
+  if (cov.top5Status === 'complete' && cov.top10Status === 'partial') {
+    return (
+      `Local archive verifies ranks 1–5 (50–100 pts) with partial ranks 6–10 (Top 10, 25 pts)${offNote}` +
+      ` — ${joinPhrases(['remaining ranks 6–10', ...missingOff])} aren't published.`
+    )
+  }
+  if (cov.top5Status === 'partial' && cov.top10Status === 'complete') {
+    return (
+      `Local archive verifies ranks 6–10 (Top 10, 25 pts) with partial ranks 1–5 (50–100 pts)${offNote}` +
+      ` — ${joinPhrases(['remaining ranks 1–5', ...missingOff])} aren't published.`
+    )
+  }
+  if (cov.top5Status === 'partial' && cov.top10Status === 'partial') {
+    return (
+      `Local archive has partial coverage of ranks 1–5 (50–100 pts) and ranks 6–10 (Top 10, 25 pts)${offNote}` +
+      ` — ${joinPhrases(['remaining ranked answers', ...missingOff])} aren't published.`
+    )
+  }
+  if (cov.top5Status === 'partial' && cov.top10Status === 'missing') {
+    return (
+      `Local archive has partial coverage of ranks 1–5 (50–100 pts)${offNote}` +
+      ` — ${joinPhrases(['remaining ranks 1–5', 'ranks 6–10 (Top 10, 25 pts)', ...missingOff])} aren't published.`
+    )
+  }
+  if (cov.top5Status === 'missing' && cov.top10Status === 'complete') {
+    return (
+      `Local archive verifies ranks 6–10 (Top 10, 25 pts)${offNote}` +
+      ` — ${joinPhrases(['ranks 1–5 (50–100 pts)', ...missingOff])} aren't published.`
+    )
+  }
+  if (cov.top5Status === 'missing' && cov.top10Status === 'partial') {
+    return (
+      `Local archive has partial coverage of ranks 6–10 (Top 10, 25 pts)${offNote}` +
+      ` — ${joinPhrases(['ranks 1–5 (50–100 pts)', 'remaining ranks 6–10', ...missingOff])} aren't published.`
+    )
+  }
+  return `Local archive has no ranked board answers${offNote} — ${joinPhrases(['ranks 1–10 (25–100 pts)', ...missingOff])} aren't published.`
+}
+
+/** Explains which bands the current prompt can verify when a guess is not on its local list. */
+export function formatNoillirkUnverifiedGuessError(
+  guess: string,
+  knownCount: number,
+  cov: NoillirkPromptCoverage | null,
+): string {
+  const countLabel = `${knownCount} confirmed ${knownCount === 1 ? 'answer' : 'answers'}`
+  if (!cov) {
+    return (
+      `Can't verify "${guess}" locally — this archive checks ${countLabel}; ` +
+      `Crowdict's full accepted list isn't published here. Try another or Pass.`
+    )
+  }
+  const offNote = cov.offBoardEntries > 0 ? ` + ${cov.offBoardEntries} off-board` : ''
+  if (cov.top5Status === 'complete' && cov.top10Status === 'complete') {
+    return (
+      `Can't verify "${guess}" locally — this archive checks ${countLabel} (ranks 1–10${offNote}); ` +
+      `Crowdict's full off-board list (10 pts) isn't published here. Try another or Pass.`
+    )
+  }
+  if (cov.top5Status === 'complete' && cov.top10Status === 'missing') {
+    return (
+      `Can't verify "${guess}" locally — this archive checks ${countLabel} (ranks 1–5${offNote}); ` +
+      `ranks 6–10 (25 pts) and Crowdict's full off-board list (10 pts) aren't published here. Try another or Pass.`
+    )
+  }
+  const checkedRanked: string[] = []
+  if (cov.top5Status === 'complete') checkedRanked.push('ranks 1–5')
+  else if (cov.top5Status === 'partial') checkedRanked.push('partial ranks 1–5')
+  if (cov.top10Status === 'complete') checkedRanked.push('ranks 6–10')
+  else if (cov.top10Status === 'partial') checkedRanked.push('partial ranks 6–10')
+  const checkedDesc = `${checkedRanked.length > 0 ? checkedRanked.join(', ') : 'no ranked answers'}${offNote}`
+
+  const missing: string[] = []
+  if (cov.top5Status === 'missing') missing.push('ranks 1–5 (50–100 pts)')
+  else if (cov.top5Status === 'partial') missing.push('remaining ranks 1–5 (50–100 pts)')
+  if (cov.top10Status === 'missing') missing.push('ranks 6–10 (25 pts)')
+  else if (cov.top10Status === 'partial') missing.push('remaining ranks 6–10 (25 pts)')
+  if (!cov.complete) missing.push("Crowdict's full off-board list (10 pts)")
+
+  return (
+    `Can't verify "${guess}" locally — this archive checks ${countLabel} (${checkedDesc}); ` +
+    `${joinPhrases(missing)} aren't published here. Try another or Pass.`
+  )
 }
 
 /** Returns the top board answers (up to `limit`) in display order for the round reveal. */

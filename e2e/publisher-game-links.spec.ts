@@ -128,11 +128,20 @@ for (const viewport of [
       await page.goto('/games/noillirk?d=2026-12-19')
       await expect(page.getByText('Daily #66', { exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Crowdict', exact: true }).first()).toBeVisible()
+      const startBtn = page.getByRole('button', { name: /Play Solo · Start Climb/ })
+      await expect(startBtn).toBeVisible()
+      const startBox = await startBtn.boundingBox()
+      expect(startBox).not.toBeNull()
+      expect(startBox!.y + startBox!.height).toBeLessThanOrEqual(viewport.height)
+      await expect(page.getByTestId('scoring-disclosure')).not.toHaveAttribute('open', '')
+      await expect(page.getByTestId('coverage-summary')).toContainText('Ranks 1–10 verified')
+      await page.getByTestId('scoring-disclosure').locator('summary').click()
       await expect(page.getByTestId('coverage-notice')).toContainText(
         "Crowdict's full off-board list (10 pts) isn't published",
       )
+      await page.getByTestId('scoring-disclosure').locator('summary').click()
       await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
-      await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
+      await startBtn.click()
       await expect(page.getByRole('heading', { name: 'Name a frozen dessert' })).toBeVisible()
 
       await page.clock.runFor(4000)
@@ -204,6 +213,22 @@ for (const viewport of [
           day: '2026-12-19',
           score: 10,
         })
+
+      await page.getByRole('button', { name: /See all answers/ }).click()
+      const recapList = page.getByTestId('recap-list')
+      await expect(recapList).toBeVisible()
+      await expect(page.getByTestId('recap-row-0')).toContainText('Off the Board')
+      await expect(page.getByTestId('recap-row-0')).toContainText('Cookie dough ice cream')
+      await expect(page.getByTestId('recap-row-0')).toContainText('+10')
+      await expect(page.getByTestId('recap-board-0')).toContainText('Top answers (est.):')
+      await expect(page.getByTestId('recap-row-1')).toContainText("Time's up")
+      await expect(page.getByTestId('recap-row-1')).toContainText('+0')
+      await expect(page.getByTestId('recap-board-1')).toContainText('Top answers (est.):')
+      await expect(page.getByTestId('recap-row-2')).toContainText('Passed')
+      await expect(page.getByTestId('recap-row-2')).toContainText('+0')
+      await expect(page.getByTestId('recap-board-2')).toContainText('Top answers (est.):')
+      const recapOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(recapOverflow).toBeLessThanOrEqual(0)
 
       await page.getByRole('button', { name: 'Share', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Copied!', exact: true })).toBeVisible()
@@ -320,11 +345,13 @@ for (const viewport of [
       await expect(page.getByText('Daily #71', { exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Crowdict', exact: true }).first()).toBeVisible()
       await expect(page.getByText('Classic Crowd · 2026-12-24')).toBeVisible()
+      await expect(page.getByTestId('coverage-summary')).toContainText('Ranks 1–10 verified')
       await expect(page.getByTestId('coverage-notice')).toHaveAttribute('data-top10', 'true')
       await expect(page.getByTestId('coverage-notice')).toContainText('ranks 1–10 (25–100 pts)')
       await expect(page.getByTestId('band-pill-1')).toHaveAttribute('data-band-coverage', 'verified')
       await expect(page.getByTestId('band-pill-1')).toHaveText('Top 10 · 25')
       await expect(page.getByTestId('band-pill-0')).toHaveAttribute('data-band-coverage', 'missing')
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
       await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
 
@@ -339,9 +366,8 @@ for (const viewport of [
         await page.getByPlaceholder('What would most people say?').fill(topAnswers[i]!)
         await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
 
-        const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
-        if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
-
+        // Under prefers-reduced-motion: reduce, reveal lands immediately without a Continue rise window.
+        await expect(page.getByRole('button', { name: 'Continue', exact: true })).toHaveCount(0)
         await expect(page.getByRole('heading', { name: '#1 ON THE BOARD', exact: true })).toBeVisible()
         await expect(page.getByText(`+${expectedPts} pts (100 × ${weight}×)`)).toBeVisible()
 
@@ -356,6 +382,10 @@ for (const viewport of [
       await expect(page.getByText('The Jet Stream', { exact: true })).toBeVisible()
       await expect(page.getByText('Mind Reader', { exact: true })).toBeVisible()
       await expect(page.getByText('2,500 points · 10 #1 answers')).toBeVisible()
+
+      await page.getByRole('button', { name: /See all answers/ }).click()
+      await expect(page.getByTestId('recap-board-0').locator('.nl-recap-hit')).toHaveText(topAnswers[0]!)
+      await page.getByRole('button', { name: /Hide answers/ }).click()
 
       await expect.poll(() => posted.length).toBe(1)
       expect(posted).toHaveLength(1)

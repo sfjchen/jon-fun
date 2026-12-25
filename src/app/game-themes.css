@@ -1882,9 +1882,9 @@
   --ui-party: #1f7a5c;
   --ui-party-ink: #f6f0e1;
   --ui-party-edge: #0f4a37;
-  --ui-solo: #e2a414;
-  --ui-solo-ink: #1c1a17;
-  --ui-solo-edge: #9a6f08;
+  --ui-solo: #ffd34d;
+  --ui-solo-ink: #111111;
+  --ui-solo-edge: #111111;
   --ui-solo-text: #7a4f00;
   --ui-turns: #d9583a;
   --ui-art-text: #f6f0e1;
@@ -1895,6 +1895,7 @@
   --band-4: #ffc83d;
   --miss: #9aa3b1;
   --font: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --serif-font: 'Newsreader', 'Lora', Georgia, 'Times New Roman', serif;
   --climb-font: 'Pixelify Sans', 'IBM Plex Mono', ui-monospace, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -1908,6 +1909,11 @@
   color: var(--ui-text);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+}
+
+[data-game-theme='noillirk'] .nl-serif {
+  font-family: var(--serif-font);
+  letter-spacing: -0.02em;
 }
 
 [data-game-theme='noillirk'] .nl-pixel {
@@ -1926,7 +1932,7 @@
 
 [data-game-theme='noillirk'] .nl-sky-canvas {
   position: relative;
-  min-height: clamp(460px, calc(100dvh - 128px), 700px);
+  min-height: clamp(480px, calc(100dvh - 124px), 780px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1956,7 +1962,7 @@
 
 @media (min-width: 720px) {
   [data-game-theme='noillirk'] .nl-sky-canvas {
-    min-height: 580px;
+    min-height: clamp(540px, calc(100dvh - 128px), 760px);
   }
 }
 
@@ -1988,8 +1994,8 @@
 
 [data-game-theme='noillirk'] .nl-hero-backdrop {
   position: relative;
-  min-height: 300px;
-  padding: 24px 22px 48px;
+  min-height: 224px;
+  padding: 20px 20px 42px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2007,7 +2013,7 @@
   border-radius: 6px;
   background: var(--ui-solo);
   color: var(--ui-solo-ink);
-  font: 800 12px / 1.1 var(--climb-font);
+  font: 800 12px / 1.1 var(--font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-shadow: none;
@@ -2017,8 +2023,8 @@
 [data-game-theme='noillirk'] .nl-sheet {
   position: relative;
   z-index: 2;
-  margin-top: -28px;
-  padding: 22px 18px 24px;
+  margin-top: -26px;
+  padding: 18px 18px 22px;
   border-radius: 26px 26px 0 0;
   background: var(--ui-bg);
   color: var(--ui-text);
@@ -2032,12 +2038,12 @@
   width: 100%;
   min-height: 54px;
   padding: 0 20px;
-  border: 0;
-  border-radius: 18px;
+  border: 2px solid var(--ui-solo-edge);
+  border-radius: 16px;
   background: var(--ui-solo);
   color: var(--ui-solo-ink);
   font: 800 17px / 1.1 var(--font);
-  box-shadow: 0 5px 0 var(--ui-solo-edge);
+  box-shadow: 0 4px 0 var(--ui-solo-edge);
   transition:
     transform 120ms ease,
     box-shadow 120ms ease,
@@ -2051,7 +2057,40 @@
 
 [data-game-theme='noillirk'] .nl-solo-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--ui-solo-edge);
+  box-shadow: 0 1px 0 var(--ui-solo-edge);
+}
+
+[data-game-theme='noillirk'] .nl-scoring-details {
+  border: 1.5px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--ui-surface);
+  padding: 10px 12px;
+}
+
+[data-game-theme='noillirk'] .nl-scoring-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  font: 700 12.5px / 1.35 var(--font);
+  color: var(--ui-text);
+}
+
+[data-game-theme='noillirk'] .nl-scoring-summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-game-theme='noillirk'] .nl-scoring-toggle {
+  font: 800 11.5px / 1 var(--font);
+  color: var(--ui-solo-text);
+}
+
+[data-game-theme='noillirk'] .nl-hud-back {
+  width: 40px;
+  padding: 0;
+  font-size: 17px;
 }
 
 [data-game-theme='noillirk'] .nl-hud {
@@ -2131,10 +2170,11 @@
 [data-game-theme='noillirk'] .nl-prompt-card {
   position: relative;
   z-index: 4;
-  margin: 10px 14px 0;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--ui-bg) 92%, transparent);
+  margin: 8px 14px 0;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ui-bg) 90%, transparent);
+  backdrop-filter: blur(4px);
   color: var(--ui-text);
   box-shadow: 0 10px 26px -14px rgba(10, 18, 14, 0.45);
   animation: nl-qcard-in 240ms var(--ease-out) both;
@@ -2154,21 +2194,21 @@
 
 [data-game-theme='noillirk'] .nl-prompt-kicker {
   color: var(--ui-mute);
-  font: 700 12px / 1 var(--climb-font);
+  font: 700 11.5px / 1 var(--climb-font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 [data-game-theme='noillirk'] .nl-prompt-text {
-  margin-top: 6px;
-  font: 900 clamp(20px, 3.6vw, 24px) / 1.2 var(--font);
+  margin-top: 4px;
+  font: 800 clamp(18px, 3.2vw, 22px) / 1.2 var(--font);
   color: var(--ui-text);
   text-wrap: balance;
 }
 
 [data-game-theme='noillirk'] .nl-prompt-hint {
-  margin-top: 4px;
-  font: 500 13px / 1.35 var(--font);
+  margin-top: 3px;
+  font: 500 12.5px / 1.3 var(--font);
   color: var(--ui-mute);
 }
 
@@ -2790,6 +2830,20 @@
   border-radius: 14px;
 }
 
+[data-game-theme='noillirk'] .nl-recap-board {
+  margin-top: 7px;
+  font: 500 12.5px / 1.4 var(--font);
+  color: var(--ui-mute);
+  overflow-wrap: anywhere;
+}
+
+[data-game-theme='noillirk'] .nl-recap-hit {
+  color: var(--ui-solo-text);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 [data-game-theme='noillirk'] .nl-recap-swatch {
   width: 12px;
   height: 12px;
@@ -2891,11 +2945,9 @@
 
 @keyframes nl-qcard-in {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(5px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

@@ -14,14 +14,17 @@ import {
   NOILLIRK_MATCHER_VERSION,
   NOILLIRK_MAX_ANSWER_LENGTH,
   NOILLIRK_MAX_POINTS,
-  NOILLIRK_MISS_CIRCLE,
   NOILLIRK_REVEAL_MS,
   NOILLIRK_ROUNDS,
   NOILLIRK_ROUND_MS,
   NOILLIRK_WEIGHTS,
   computeNoillirkRemainingMs,
+  formatNoillirkCoverageSummary,
+  formatNoillirkEditionCoverageNotice,
+  formatNoillirkUnverifiedGuessError,
   noillirkAltitude,
   noillirkClimbScreen,
+  noillirkEditionBandStatus,
   noillirkEditionCoverage,
   noillirkEditionNumber,
   noillirkFormatAltitude,
@@ -36,9 +39,7 @@ import {
   resolveNoillirkRoundAction,
   scoreNoillirkRound,
   type NoillirkBand,
-  type NoillirkEditionCoverage,
   type NoillirkMatcherVersion,
-  type NoillirkPromptCoverage,
   type NoillirkRoundResult,
   type NoillirkTopAnswer,
 } from '@/lib/noillirk'
@@ -193,54 +194,6 @@ function squareBand(played: boolean, round: Pick<NoillirkRoundResult, 'band'> | 
   return round.band === null ? 'miss' : String(round.band)
 }
 
-/** Describes whether one scoring band is verified, partially sampled, or missing in the loaded archive. */
-function editionBandStatus(
-  bandId: NoillirkBand,
-  cov: NoillirkEditionCoverage,
-): { status: 'verified' | 'partial' | 'missing'; suffix: string | null } {
-  if (bandId === 0) {
-    if (cov.complete) return { status: 'verified', suffix: null }
-    if (cov.offBoardEntries > 0) return { status: 'partial', suffix: `${cov.offBoardEntries} confirmed` }
-    return { status: 'missing', suffix: 'not published' }
-  }
-  if (bandId === 1) {
-    return cov.hasTop10 ? { status: 'verified', suffix: null } : { status: 'missing', suffix: 'ranks 6–10 missing' }
-  }
-  return { status: 'verified', suffix: null }
-}
-
-/** Formats the landing-screen coverage disclosure for partial Crowdict archives, or null when complete. */
-function formatEditionCoverageNotice(cov: NoillirkEditionCoverage): string | null {
-  if (cov.complete) return null
-  const offNote =
-    cov.offBoardEntries > 0
-      ? ` plus ${cov.offBoardEntries} confirmed off-board ${cov.offBoardEntries === 1 ? 'answer' : 'answers'} (10 pts)`
-      : ''
-  if (cov.hasTop10) {
-    return `Local archive verifies ranks 1–10 (25–100 pts)${offNote} — Crowdict's full off-board list (10 pts) isn't published.`
-  }
-  return (
-    `Local archive verifies ranks 1–5 (50–100 pts)${offNote}` +
-    ` — ranks 6–10 (Top 10, 25 pts) and Crowdict's full off-board list (10 pts) aren't published.`
-  )
-}
-
-/** Explains which bands the current prompt can verify when a guess is not on its local list. */
-function formatUnverifiedGuessError(guess: string, knownCount: number, cov: NoillirkPromptCoverage | null): string {
-  const countLabel = `${knownCount} confirmed ${knownCount === 1 ? 'answer' : 'answers'}`
-  const offNote = cov && cov.offBoardEntries > 0 ? ` + ${cov.offBoardEntries} off-board` : ''
-  if (cov && !cov.hasTop10) {
-    return (
-      `Can't verify "${guess}" locally — this archive checks ${countLabel} (ranks 1–5${offNote}); ` +
-      `ranks 6–10 (25 pts) and Crowdict's full off-board list (10 pts) aren't published here. Try another or Pass.`
-    )
-  }
-  return (
-    `Can't verify "${guess}" locally — this archive checks ${countLabel} (ranks 1–10${offNote}); ` +
-    `Crowdict's full off-board list (10 pts) isn't published here. Try another or Pass.`
-  )
-}
-
 /** Renders original crisp pixel art of Crowdict's swimming krill suspended by three balloons. */
 function PixelKrill({ climbed, refused }: { climbed?: boolean; refused?: boolean }) {
   const motionClass = refused ? 'is-refused' : climbed ? 'is-climbing' : ''
@@ -303,7 +256,83 @@ function PixelKrill({ climbed, refused }: { climbed?: boolean; refused?: boolean
   )
 }
 
-/** Renders three independent parallax pixel layers from forest pond to jet-stream stars. */
+const CANOPY_LEAF_SHADES = ['#123820', '#1a4f2c', '#266b38', '#388a46', '#56ab57', '#84d06a'] as const
+
+/** Builds dense stepped pixel-art foliage clusters framing the sky clearing without large flat blocks. */
+const CANOPY_LEAF_CLUSTERS: readonly [number, number, number, number, string][] = (() => {
+  const rects: [number, number, number, number, string][] = []
+  // Deterministic 4px-grid pixel-cluster canopy along left & right edges and lower forest understory
+  for (let row = 0; row < 48; row++) {
+    const y = 340 + row * 10
+    const progress = row / 47
+    const edgeSpan = Math.round(52 + progress * 96 + ((row * 17) % 24))
+    // Left canopy clusters
+    for (let x = 0; x < edgeSpan; x += 12) {
+      const jitter = ((row * 7 + x * 3) % 5) - 2
+      const shadeIdx = Math.min(5, Math.max(0, Math.floor(((x / Math.max(edgeSpan, 1)) * 3.5 + (row % 3)) % 5)))
+      const w = x + 16 <= edgeSpan ? 14 : 10
+      const h = 10 + (Math.abs(jitter) % 2) * 2
+      rects.push([x, y + jitter, w, h, CANOPY_LEAF_SHADES[shadeIdx]!])
+      if ((row + x) % 3 === 0 && x > 12) {
+        rects.push([x + 2, y + jitter - 3, 6, 4, CANOPY_LEAF_SHADES[Math.min(5, shadeIdx + 2)]!])
+      }
+    }
+    // Right canopy clusters
+    for (let x = 400 - edgeSpan; x < 400; x += 12) {
+      const jitter = ((row * 11 + x * 5) % 5) - 2
+      const distIn = (400 - x) / Math.max(edgeSpan, 1)
+      const shadeIdx = Math.min(5, Math.max(0, Math.floor((distIn * 3.5 + ((row + 1) % 3)) % 5)))
+      const w = x - 4 >= 400 - edgeSpan ? 14 : 10
+      const h = 10 + (Math.abs(jitter) % 2) * 2
+      rects.push([x, y + jitter, w, h, CANOPY_LEAF_SHADES[shadeIdx]!])
+      if ((row + x) % 3 === 1 && x < 380) {
+        rects.push([x + 3, y + jitter - 3, 6, 4, CANOPY_LEAF_SHADES[Math.min(5, shadeIdx + 2)]!])
+      }
+    }
+  }
+  // Sunlit bright pixel leaf highlights along canopy ridges
+  const highlights: readonly [number, number][] = [
+    [42, 412],
+    [68, 464],
+    [94, 518],
+    [118, 574],
+    [138, 632],
+    [348, 404],
+    [322, 458],
+    [296, 512],
+    [274, 568],
+    [252, 626],
+    [64, 676],
+    [328, 670],
+  ]
+  for (const [hx, hy] of highlights) {
+    rects.push([hx, hy, 8, 4, '#56ab57'])
+    rects.push([hx + 2, hy - 3, 4, 3, '#84d06a'])
+  }
+  // Lower understory fern clusters near the trunks without bridging the central clearing
+  for (let i = 0; i < 6; i++) {
+    const lx = 18 + i * 16
+    const rx = 368 - i * 16
+    const shade = CANOPY_LEAF_SHADES[(i % 3) + 1]!
+    const hi = CANOPY_LEAF_SHADES[(i % 2) + 3]!
+    rects.push([lx, 752 + (i % 3) * 6, 14, 10, shade])
+    rects.push([lx + 2, 748 + (i % 3) * 6, 8, 4, hi])
+    rects.push([rx, 748 + (i % 3) * 6, 14, 10, shade])
+    rects.push([rx + 2, 744 + (i % 3) * 6, 8, 4, hi])
+  }
+  return rects
+})()
+
+const CANOPY_TRUNKS: readonly [number, number, number, number, string, string][] = [
+  [36, 732, 14, 196, '#3b2b20', '#543f2f'],
+  [78, 744, 10, 184, '#2f2219', '#463325'],
+  [128, 756, 10, 172, '#2a1e16', '#3d2c20'],
+  [262, 752, 10, 176, '#2a1e16', '#3d2c20'],
+  [312, 740, 10, 188, '#2f2219', '#463325'],
+  [350, 728, 14, 200, '#3b2b20', '#543f2f'],
+]
+
+/** Renders three independent parallax pixel layers with a finely textured canopy from forest pond to jet-stream stars. */
 function SkyClimbBackdrop({ points }: { points: number }) {
   const screenProgress = noillirkClimbScreen(points)
   const ratio = Math.max(0, Math.min(1, screenProgress / Math.max(TOTAL_DAILY_SCREENS, 1)))
@@ -313,7 +342,7 @@ function SkyClimbBackdrop({ points }: { points: number }) {
 
   return (
     <div className="nl-backdrop-layers" aria-hidden="true">
-      {/* Far layer: stars, contrails, distant alpine peaks, and misty horizon */}
+      {/* Far layer: stars, contrails, distant alpine peaks, and misty woodland silhouettes */}
       <div className="nl-parallax nl-layer-far" style={{ transform: `translateY(${farShift}%)` }}>
         <svg
           width="100%"
@@ -332,20 +361,30 @@ function SkyClimbBackdrop({ points }: { points: number }) {
 
           <rect x="64" y="250" width="90" height="3" fill="#f6f0e1" opacity="0.4" />
           <rect x="220" y="300" width="110" height="3" fill="#f6f0e1" opacity="0.35" />
-          <polygon points="0,470 75,380 155,455 245,355 335,440 400,395 400,540 0,540" fill="#2c4a86" opacity="0.55" />
-          <polygon points="245,355 215,392 275,392" fill="#f6f0e1" opacity="0.75" />
+          <polygon points="0,470 75,380 155,455 245,355 335,440 400,395 400,540 0,540" fill="#2c4a86" opacity="0.52" />
+          <polygon points="245,355 215,392 275,392" fill="#f6f0e1" opacity="0.72" />
 
-          <g fill="#1c5633" opacity="0.68">
-            <rect x="0" y="564" width="400" height="396" />
-            <rect x="66" y="544" width="64" height="26" />
-            <rect x="164" y="534" width="76" height="34" />
-            <rect x="266" y="548" width="68" height="22" />
-            <rect x="184" y="520" width="36" height="16" />
+          {/* Distant pixel woodland ridge and misty trunk verticals */}
+          <g fill="#1c5633" opacity="0.66">
+            <rect x="0" y="556" width="400" height="404" />
+            <rect x="16" y="544" width="28" height="12" />
+            <rect x="64" y="536" width="40" height="20" />
+            <rect x="128" y="548" width="24" height="8" />
+            <rect x="172" y="532" width="56" height="24" />
+            <rect x="188" y="520" width="24" height="12" />
+            <rect x="252" y="544" width="36" height="12" />
+            <rect x="312" y="538" width="48" height="18" />
+          </g>
+          <g fill="#2e7356" opacity="0.38">
+            <rect x="148" y="580" width="6" height="330" />
+            <rect x="176" y="570" width="8" height="340" />
+            <rect x="208" y="574" width="6" height="336" />
+            <rect x="238" y="584" width="8" height="326" />
           </g>
         </svg>
       </div>
 
-      {/* Mid layer: drifting clouds, sunbeams, and mid-ground emerald canopy */}
+      {/* Mid layer: dithered clouds, soft sunbeams, and mid-ground pixel boughs */}
       <div className="nl-parallax nl-layer-mid" style={{ transform: `translateY(${midShift}%)` }}>
         <svg
           width="100%"
@@ -354,36 +393,49 @@ function SkyClimbBackdrop({ points }: { points: number }) {
           preserveAspectRatio="xMidYMax slice"
           shapeRendering="crispEdges"
         >
-          <g fill="#f6f0e1" opacity="0.82">
-            <rect x="36" y="456" width="76" height="14" />
-            <rect x="50" y="444" width="44" height="12" />
-            <rect x="248" y="496" width="96" height="16" />
-            <rect x="268" y="482" width="54" height="14" />
-            <rect x="130" y="352" width="64" height="12" opacity="0.65" />
+          <g fill="#f6f0e1" opacity="0.78">
+            <rect x="36" y="452" width="76" height="10" />
+            <rect x="48" y="444" width="48" height="8" />
+            <rect x="60" y="440" width="24" height="4" />
+            <rect x="252" y="492" width="92" height="10" />
+            <rect x="268" y="484" width="56" height="8" />
+            <rect x="134" y="348" width="60" height="8" opacity="0.6" />
+            <rect x="146" y="342" width="32" height="6" opacity="0.6" />
           </g>
-          <g fill="#7fd18b" opacity="0.18">
-            <polygon points="108,548 164,548 124,910 64,910" />
-            <polygon points="222,538 282,538 242,910 182,910" />
+          <g fill="#9be49a" opacity="0.14">
+            <polygon points="116,544 162,544 128,910 78,910" />
+            <polygon points="228,536 276,536 242,910 192,910" />
           </g>
-          <g fill="#234d34" opacity="0.6">
-            <rect x="148" y="610" width="10" height="300" />
-            <rect x="196" y="590" width="12" height="320" />
-            <rect x="248" y="618" width="10" height="292" />
+          {/* Mid-ground staggered leaf shadows */}
+          <g fill="#0e2f1b">
+            <rect x="0" y="576" width="124" height="384" />
+            <rect x="276" y="568" width="124" height="392" />
+            <rect x="14" y="560" width="84" height="16" />
+            <rect x="298" y="552" width="84" height="16" />
+            <rect x="32" y="550" width="44" height="10" />
+            <rect x="318" y="542" width="44" height="10" />
+            <rect x="118" y="616" width="38" height="58" />
+            <rect x="244" y="610" width="38" height="64" />
           </g>
-          <g fill="#113820">
-            <rect x="0" y="592" width="136" height="368" />
-            <rect x="264" y="582" width="136" height="378" />
-            <rect x="18" y="570" width="96" height="28" />
-            <rect x="286" y="560" width="98" height="28" />
-            <rect x="44" y="554" width="48" height="18" />
-            <rect x="310" y="546" width="48" height="18" />
-            <rect x="128" y="620" width="42" height="62" />
-            <rect x="230" y="612" width="42" height="70" />
+          {/* Fine dithered leaf flecks and songbird accents */}
+          <g fill="#64b85e" opacity="0.72">
+            <rect x="132" y="586" width="4" height="4" />
+            <rect x="140" y="594" width="4" height="4" />
+            <rect x="260" y="582" width="4" height="4" />
+            <rect x="252" y="590" width="4" height="4" />
+            <rect x="160" y="628" width="4" height="4" />
+            <rect x="234" y="624" width="4" height="4" />
+          </g>
+          <g>
+            <rect x="242" y="458" width="8" height="4" fill="#3b82c4" />
+            <rect x="246" y="456" width="4" height="2" fill="#ffd34d" />
+            <rect x="138" y="676" width="8" height="4" fill="#ffd34d" />
+            <rect x="142" y="674" width="4" height="2" fill="#ff7a59" />
           </g>
         </svg>
       </div>
 
-      {/* Near layer: foreground sunlit canopy clusters, tree trunks, ferns, and pond path */}
+      {/* Near layer: finely textured stepped pixel canopy, bark-ribbed trunks, ferns, and pond path */}
       <div className="nl-parallax nl-layer-near" style={{ transform: `translateY(${nearShift}%)` }}>
         <svg
           width="100%"
@@ -392,62 +444,32 @@ function SkyClimbBackdrop({ points }: { points: number }) {
           preserveAspectRatio="xMidYMax slice"
           shapeRendering="crispEdges"
         >
-          <g fill="#1d5c32">
-            <rect x="0" y="618" width="152" height="182" />
-            <rect x="248" y="608" width="152" height="192" />
-            <rect x="116" y="644" width="66" height="66" />
-            <rect x="218" y="636" width="66" height="74" />
-            <rect x="156" y="668" width="88" height="38" />
-            <rect x="8" y="594" width="84" height="28" />
-            <rect x="308" y="584" width="84" height="28" />
-          </g>
-          <g fill="#2b753e">
-            <rect x="10" y="628" width="104" height="58" />
-            <rect x="286" y="618" width="104" height="58" />
-            <rect x="104" y="660" width="64" height="44" />
-            <rect x="232" y="652" width="64" height="46" />
-            <rect x="42" y="704" width="92" height="56" />
-            <rect x="266" y="698" width="92" height="58" />
-            <rect x="164" y="684" width="72" height="26" />
-          </g>
-          <g fill="#42964c">
-            <rect x="18" y="638" width="54" height="28" />
-            <rect x="32" y="624" width="28" height="16" />
-            <rect x="326" y="628" width="56" height="28" />
-            <rect x="340" y="614" width="28" height="16" />
-            <rect x="116" y="672" width="38" height="22" />
-            <rect x="246" y="664" width="38" height="22" />
-            <rect x="58" y="716" width="52" height="28" />
-            <rect x="290" y="710" width="52" height="28" />
-          </g>
-          <g fill="#69bd61">
-            <rect x="32" y="644" width="20" height="10" />
-            <rect x="344" y="634" width="20" height="10" />
-            <rect x="126" y="678" width="16" height="8" />
-            <rect x="256" y="670" width="16" height="8" />
-            <rect x="74" y="724" width="20" height="10" />
-            <rect x="306" y="718" width="20" height="10" />
-          </g>
-          <g fill="#92da72">
-            <rect x="38" y="646" width="8" height="4" />
-            <rect x="350" y="636" width="8" height="4" />
-            <rect x="80" y="726" width="8" height="4" />
-            <rect x="312" y="720" width="8" height="4" />
-          </g>
+          {CANOPY_LEAF_CLUSTERS.map(([x, y, w, h, fill], idx) => (
+            <rect key={idx} x={x} y={y} width={w} height={h} fill={fill} />
+          ))}
 
-          <rect x="44" y="756" width="18" height="172" fill="#463325" />
-          <rect x="48" y="756" width="5" height="172" fill="#5e4532" />
-          <rect x="104" y="772" width="14" height="156" fill="#3a291d" />
-          <rect x="282" y="768" width="14" height="160" fill="#3a291d" />
-          <rect x="338" y="752" width="18" height="176" fill="#463325" />
-          <rect x="342" y="752" width="5" height="176" fill="#5e4532" />
+          {CANOPY_TRUNKS.map(([x, y, w, h, fill, hi], idx) => (
+            <g key={idx}>
+              <rect x={x} y={y} width={w} height={h} fill={fill} />
+              <rect x={x + 2} y={y} width={3} height={h} fill={hi} />
+              <rect x={x + w - 4} y={y + 18} width={2} height={24} fill={hi} opacity="0.55" />
+              <rect x={x + 4} y={y + 64} width={2} height={20} fill="#211812" opacity="0.6" />
+            </g>
+          ))}
 
+          {/* Forest floor ferns, mossy banks, and pond path */}
           <rect x="0" y="902" width="400" height="58" fill="#133d24" />
           <g fill="#286e3b">
-            <rect x="14" y="892" width="44" height="14" />
-            <rect x="76" y="896" width="32" height="10" />
-            <rect x="292" y="894" width="36" height="12" />
-            <rect x="344" y="890" width="42" height="16" />
+            <rect x="12" y="892" width="38" height="12" />
+            <rect x="20" y="886" width="20" height="6" />
+            <rect x="72" y="896" width="28" height="8" />
+            <rect x="296" y="894" width="32" height="10" />
+            <rect x="346" y="890" width="38" height="14" />
+            <rect x="354" y="884" width="20" height="6" />
+          </g>
+          <g fill="#55ad5a">
+            <rect x="24" y="888" width="8" height="4" />
+            <rect x="358" y="886" width="8" height="4" />
           </g>
           <rect x="116" y="918" width="168" height="26" fill="#2d7a72" />
           <rect x="146" y="925" width="56" height="4" fill="#8fd6b0" opacity="0.65" />
@@ -1307,7 +1329,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
     setError(
       !outcome.verified
-        ? formatUnverifiedGuessError(outcome.guess, outcome.knownCount, promptCoverage)
+        ? formatNoillirkUnverifiedGuessError(outcome.guess, outcome.knownCount, promptCoverage)
         : `"${outcome.guess}" isn't on the confirmed accepted list — try another answer.`,
     )
     inputRef.current?.focus()
@@ -1481,34 +1503,20 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
           <div className="nl-hero-backdrop" style={{ background: 'linear-gradient(180deg, #1b4d2b, #5da863)' }}>
             <SkyClimbBackdrop points={0} />
             <div className="relative z-10 flex items-end justify-between gap-4">
-              <div className="space-y-2.5">
+              <div className="space-y-1.5">
                 <span className="nl-hero-chip">Daily #{edition.toLocaleString('en-US')}</span>
-                <h1 className="nl-pixel text-4xl font-bold tracking-tight sm:text-5xl">Crowdict</h1>
-                <p className="max-w-xs text-sm font-medium text-[#f6f0e1]/90">Classic Crowd · {dailyDay}</p>
+                <h1 className="nl-serif text-4xl font-bold tracking-tight sm:text-5xl">Crowdict</h1>
+                <p className="max-w-xs text-sm font-semibold text-[#f6f0e1]/95">Classic Crowd · {dailyDay}</p>
               </div>
               <PixelKrill />
             </div>
           </div>
 
-          <div className="nl-sheet space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--ui-mute)]">
+          <div className="nl-sheet space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--ui-mute)]">
               <span>10 prompts · 30s clock · 1×–4× weight</span>
               <span className="nl-pixel text-xs font-bold text-[var(--ui-solo-text)] uppercase">Peak · 14.0 km</span>
             </div>
-
-            <p className="text-sm leading-relaxed text-[var(--ui-text)]">
-              Guess what most people would say. Better answers lift you higher up the sky; passes and misses stay level.
-            </p>
-
-            {!editionCoverage.complete && (
-              <p
-                className="text-xs leading-relaxed text-[var(--ui-mute)]"
-                data-testid="coverage-notice"
-                data-top10={editionCoverage.hasTop10 ? 'true' : 'false'}
-              >
-                {formatEditionCoverageNotice(editionCoverage)}
-              </p>
-            )}
 
             <button type="button" onClick={() => startRound(roundIndex, msLeft)} className="nl-solo-btn">
               <span>
@@ -1521,37 +1529,64 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <span aria-hidden="true">→</span>
             </button>
 
-            <div className="flex flex-wrap gap-1.5 pt-1" aria-label="Scoring bands">
-              {NOILLIRK_BANDS.map((b) => {
-                const bandCov = editionBandStatus(b.id, editionCoverage)
-                const pillStyle =
-                  bandCov.status === 'verified'
-                    ? { backgroundColor: BAND_COLORS[b.id].bg, color: BAND_COLORS[b.id].text }
-                    : bandCov.status === 'partial'
-                      ? {
-                          backgroundColor: 'var(--ui-surface)',
-                          color: 'var(--ui-text)',
-                          border: `1.5px dashed ${BAND_COLORS[b.id].hex}`,
-                        }
-                      : {
-                          backgroundColor: 'var(--ui-surface)',
-                          color: 'var(--ui-mute)',
-                          border: '1.5px dashed var(--ui-edge)',
-                        }
-                return (
-                  <span
-                    key={b.id}
-                    data-testid={`band-pill-${b.id}`}
-                    data-band-coverage={bandCov.status}
-                    className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold"
-                    style={pillStyle}
+            <p className="text-sm leading-snug text-[var(--ui-text)]">
+              Guess what most people say. Better answers lift you higher; passes and misses stay level.
+            </p>
+
+            <details className="nl-scoring-details" data-testid="scoring-disclosure">
+              <summary className="nl-scoring-summary">
+                <span className="min-w-0 flex-1" data-testid="coverage-summary">
+                  Scoring &amp; coverage · {formatNoillirkCoverageSummary(editionCoverage)}
+                </span>
+                <span className="nl-scoring-toggle shrink-0">Bands &amp; limits ▾</span>
+              </summary>
+
+              <div className="space-y-3 pt-2.5">
+                {!editionCoverage.complete && (
+                  <p
+                    className="text-xs leading-relaxed text-[var(--ui-mute)]"
+                    data-testid="coverage-notice"
+                    data-top10={editionCoverage.hasTop10 ? 'true' : 'false'}
+                    data-top5-status={editionCoverage.top5Status}
+                    data-top10-status={editionCoverage.top10Status}
                   >
-                    {b.name} · {b.points}
-                    {bandCov.suffix ? ` (${bandCov.suffix})` : ''}
-                  </span>
-                )
-              })}
-            </div>
+                    {formatNoillirkEditionCoverageNotice(editionCoverage)}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap gap-1.5" aria-label="Scoring bands">
+                  {NOILLIRK_BANDS.map((b) => {
+                    const bandCov = noillirkEditionBandStatus(b.id, editionCoverage)
+                    const pillStyle =
+                      bandCov.status === 'verified'
+                        ? { backgroundColor: BAND_COLORS[b.id].bg, color: BAND_COLORS[b.id].text }
+                        : bandCov.status === 'partial'
+                          ? {
+                              backgroundColor: 'var(--ui-surface)',
+                              color: 'var(--ui-text)',
+                              border: `1.5px dashed ${BAND_COLORS[b.id].hex}`,
+                            }
+                          : {
+                              backgroundColor: 'var(--ui-surface)',
+                              color: 'var(--ui-mute)',
+                              border: '1.5px dashed var(--ui-edge)',
+                            }
+                    return (
+                      <span
+                        key={b.id}
+                        data-testid={`band-pill-${b.id}`}
+                        data-band-coverage={bandCov.status}
+                        className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold"
+                        style={pillStyle}
+                      >
+                        {b.name} · {b.points}
+                        {bandCov.suffix ? ` (${bandCov.suffix})` : ''}
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       )}
@@ -1573,14 +1608,11 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <button
                 type="button"
                 onClick={pauseToLanding}
-                className="nl-hud-pill shrink-0 cursor-pointer border-0"
+                className="nl-hud-pill nl-hud-back shrink-0 cursor-pointer border-0"
                 title="Pause to overview"
                 aria-label="Pause to overview"
               >
                 <span aria-hidden="true">←</span>
-                <span className="text-xs font-bold">
-                  {roundIndex + 1}/{NOILLIRK_ROUNDS}
-                </span>
               </button>
 
               <div className="nl-squares" aria-label="Round progress">
@@ -1607,21 +1639,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </div>
             </header>
 
-            {/* Light question card */}
+            {/* Compact question card */}
             <section className="nl-prompt-card" aria-label="Prompt">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-                  {currentCategory && (
-                    <span className="nl-prompt-category" data-testid="prompt-category">
-                      {currentCategory}
-                    </span>
-                  )}
-                  <span className="nl-prompt-kicker">
-                    Question {roundIndex + 1} of {NOILLIRK_ROUNDS} · {currentWeight}×
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+                {currentCategory && (
+                  <span className="nl-prompt-category" data-testid="prompt-category">
+                    {currentCategory}
                   </span>
-                </div>
-                <span className="shrink-0 text-xs font-bold text-[var(--ui-solo-text)] tabular-nums">
-                  {displayPoints.toLocaleString('en-US')} pts
+                )}
+                <span className="nl-prompt-kicker">
+                  Question {roundIndex + 1} of {NOILLIRK_ROUNDS} · {currentWeight}×
                 </span>
               </div>
               <h2 className="nl-prompt-text">{currentPrompt.text}</h2>
@@ -1649,7 +1676,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   climbed={phase === 'reveal' && roundClimbed}
                   refused={phase === 'playing' && Boolean(error)}
                 />
-                {phase === 'reveal' && lastRound && (
+                {phase === 'reveal' && isRising && lastRound && (
                   <span className="nl-ascent-pill" data-testid="climb-ascent">
                     {lastRound.gainMeters > 0
                       ? `Climbed +${noillirkFormatAltitude(lastRound.gainMeters)} · ${currentAltText}`
@@ -1744,6 +1771,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                 className="nl-refused"
                 data-coverage={promptCoverage?.complete ? 'confirmed' : 'partial'}
                 data-top10={promptCoverage?.hasTop10 ? 'true' : 'false'}
+                data-top5-status={promptCoverage?.top5Status}
+                data-top10-status={promptCoverage?.top10Status}
               >
                 {error}
               </p>
@@ -1895,57 +1924,81 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </div>
 
             {showAllRounds && (
-              <div className="space-y-2 pt-1">
+              <div className="space-y-2.5 pt-1" data-testid="recap-list">
                 <p className="text-[11px] font-extrabold tracking-wide text-[var(--ui-mute)] uppercase">
-                  Prepared board estimates · your run
+                  Your run &amp; captured top answers (est.)
                 </p>
-                {replay.rounds.map((r, idx) => {
-                  const bandMeta = r.band !== null ? NOILLIRK_BANDS[r.band] : null
-                  const bandStyle = r.band !== null ? BAND_COLORS[r.band] : null
-                  const reasonLabel =
-                    reasons[idx] === 'timeout' ? "Time's up" : reasons[idx] === 'pass' ? 'Passed' : 'Miss'
-                  return (
-                    <div
-                      key={r.promptId}
-                      className="nl-recap-row flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm"
-                    >
-                      <span
-                        className="nl-recap-swatch"
-                        style={{ backgroundColor: r.band === null ? MISS_HEX : BAND_COLORS[r.band].hex }}
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate font-bold text-[var(--ui-text)]">
-                          {idx + 1}. {activePuzzle.prompts[idx]?.text ?? r.promptId}
-                        </div>
-                        <div className="truncate text-xs text-[var(--ui-mute)]">
-                          {r.canonical
-                            ? r.canonical.toLowerCase() === r.typed.toLowerCase()
-                              ? r.canonical
-                              : `${r.canonical} (${r.typed})`
-                            : reasonLabel}
-                        </div>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        {bandMeta && bandStyle ? (
-                          <span
-                            className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
-                            style={{ backgroundColor: bandStyle.hex, color: bandStyle.text }}
-                          >
-                            {bandMeta.name}
+                <ol className="space-y-2.5" aria-label="Round recap">
+                  {replay.rounds.map((r, idx) => {
+                    const prompt = activePuzzle.prompts[idx]
+                    const weight = NOILLIRK_WEIGHTS[idx] ?? 1
+                    const roundTop = prompt ? noillirkTopAnswers(prompt, 5) : []
+                    const bandMeta = r.band !== null ? NOILLIRK_BANDS[r.band] : null
+                    const bandStyle = r.band !== null ? BAND_COLORS[r.band] : null
+                    const reasonLabel =
+                      reasons[idx] === 'timeout' ? "Time's up" : reasons[idx] === 'pass' ? 'Passed' : 'Miss'
+                    return (
+                      <li
+                        key={r.promptId}
+                        className="nl-recap-row px-3.5 py-3 text-sm"
+                        data-testid={`recap-row-${idx}`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-extrabold tracking-wider text-[var(--ui-mute)] uppercase">
+                            Q{idx + 1}
+                            {weight > 1 ? ` · ${weight}×` : ''}
                           </span>
-                        ) : (
-                          <span className="rounded-full bg-[var(--ui-surface-2)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--ui-mute)]">
-                            {NOILLIRK_MISS_CIRCLE} {reasonLabel}
+                          <span className="nl-pixel text-base font-bold text-[var(--ui-solo-text)] tabular-nums">
+                            +{r.points}
                           </span>
+                        </div>
+                        <div className="mt-0.5 text-sm leading-snug font-bold text-[var(--ui-text)]">
+                          {prompt?.text ?? r.promptId}
+                        </div>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          {bandMeta && bandStyle ? (
+                            <span
+                              className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
+                              style={{ backgroundColor: bandStyle.hex, color: bandStyle.text }}
+                            >
+                              {bandMeta.name}
+                            </span>
+                          ) : (
+                            <span
+                              className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                              style={{ backgroundColor: MISS_HEX, color: '#f6f0e1' }}
+                            >
+                              {reasonLabel}
+                            </span>
+                          )}
+                          <span className="min-w-0 text-sm font-bold break-words text-[var(--ui-text)]">
+                            {r.canonical
+                              ? r.canonical.toLowerCase() === r.typed.toLowerCase()
+                                ? r.canonical
+                                : `${r.canonical} (${r.typed})`
+                              : '—'}
+                          </span>
+                        </div>
+                        {roundTop.length > 0 && (
+                          <p className="nl-recap-board" data-testid={`recap-board-${idx}`}>
+                            <span>Top answers (est.): </span>
+                            {roundTop.map((item, topIdx) => {
+                              const isYou = r.canonical === item.canonical
+                              return (
+                                <span key={item.canonical}>
+                                  {topIdx > 0 ? ', ' : ''}
+                                  <strong className={isYou ? 'nl-recap-hit' : 'font-semibold text-[var(--ui-text)]'}>
+                                    {item.canonical}
+                                  </strong>
+                                </span>
+                              )
+                            })}
+                          </p>
                         )}
-                        <span className="nl-pixel w-12 text-right text-base font-bold text-[var(--ui-solo-text)]">
-                          +{r.points}
-                        </span>
-                      </div>
-                    </div>
-                  )
-                })}
+                      </li>
+                    )
+                  })}
+                </ol>
               </div>
             )}
           </div>
