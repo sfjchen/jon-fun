@@ -7,7 +7,7 @@ import { seatToken } from '@/lib/party/seat'
 import { ORB_MAX_PLAYERS } from '@/lib/party/orbs'
 import type { PartyGameKind } from '@/lib/party/types'
 import { ORB_SETS, setsFor } from '@/lib/party/orb-sets'
-import { siteToken } from '@/lib/gated-sites'
+import { letIn } from '@/lib/gated-sites'
 
 const KINDS: PartyGameKind[] = ['quiplash', 'fibbage', 'eay', 'orbs']
 
@@ -17,12 +17,10 @@ const KINDS: PartyGameKind[] = ['quiplash', 'fibbage', 'eay', 'orbs']
  */
 async function startSettings(request: NextRequest, gameKind: string, look: unknown) {
   if (gameKind !== 'orbs' || look !== 'sibbos') return {}
-  if (request.cookies.get('sibbos')?.value !== (await siteToken('sibbos'))) return {}
+  if (!(await letIn(request, 'sibbos'))) return {}
   const family = { site: 'sibbos' }
-  return setsFor(family).then(
-    (sets) => ({ ...family, set: sets.length > ORB_SETS.length ? ORB_SETS.length : 0 }),
-    () => ({}),
-  )
+  const sets = await setsFor(family)
+  return { ...family, set: sets.length > ORB_SETS.length ? ORB_SETS.length : 0 }
 }
 
 export async function POST(request: NextRequest) {

@@ -13,6 +13,7 @@ import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
 import { setsFor } from '@/lib/party/orb-sets'
 import { orbPuzzles, orbSetOf, orbState } from '@/lib/party/orbs-room'
 import { ownsSeat, seatToken } from '@/lib/party/seat'
+import { letIn } from '@/lib/gated-sites'
 import { transitionRoom } from '@/lib/party/room'
 
 /**
@@ -30,6 +31,10 @@ async function loadPartyRoom(pin: string) {
   return { room, players: players ?? [], err: null as null }
 }
 
+/** Tells whether a browser may use a room: a room made on the Sibbos site needs that site's cookie. */
+const mayEnter = async (request: NextRequest, room: { settings: unknown }) =>
+  (room.settings as { site?: unknown } | null)?.site !== 'sibbos' || (await letIn(request, 'sibbos'))
+
 /**
  * Returns the current room and game data.
  */
@@ -41,7 +46,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }
 
     const { room, players, err } = await loadPartyRoom(pin)
-    if (err || !room) {
+    if (err || !room || !(await mayEnter(request, room))) {
       return NextResponse.json({ error: err ?? 'Room not found' }, { status: 404 })
     }
 
@@ -163,7 +168,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     }
 
     const { data: room, error: roomError } = await supabase.from('party_rooms').select('*').eq('pin', pin).single()
-    if (roomError || !room) {
+    if (roomError || !room || !(await mayEnter(request, room))) {
       return NextResponse.json({ error: 'Room not found' }, { status: 404 })
     }
 

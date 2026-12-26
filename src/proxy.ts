@@ -8,12 +8,21 @@
 
 import { NextResponse, type NextRequest } from 'next/server'
 import { paidCapHit } from '@/lib/api-guards'
-import { env, siteToken, type Site } from '@/lib/gated-sites'
+import { env, letIn, type Site } from '@/lib/gated-sites'
 
 const CAPS = {
   analyze: { burst: 3, burstMin: 5, daily: 8, noun: 'analyses' },
   chat: { burst: 8, burstMin: 5, daily: 25, noun: 'messages' },
 } as const
+
+/** Returns a path with its %-escapes read, so an escaped file name cannot slip past a check. */
+const decoded = (p: string) => {
+  try {
+    return decodeURIComponent(p)
+  } catch {
+    return p
+  }
+}
 
 /**
  * Lets a gated site's request through with the origin key when it has the site's password cookie. Without it, the
@@ -22,7 +31,9 @@ const CAPS = {
 async function gate(req: NextRequest, site: Site) {
   const p = req.nextUrl.pathname
   if (p == `/api/${site}/login`) return NextResponse.next()
-  if (req.cookies.get(site)?.value == (await siteToken(site))) {
+  if (await letIn(req, site)) {
+    // the family's Orb Night set holds its answers, and only the server reads it, straight from the origin
+    if (/orbs\.json/i.test(decoded(p))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     const fwd = new Headers(req.headers)
     fwd.set(`x-${site}-key`, env(site, 'KEY'))
     return NextResponse.next({ request: { headers: fwd } })

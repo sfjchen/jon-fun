@@ -9,10 +9,11 @@ import type { OrbPuzzle } from './orbs'
 type OrbSet = { name: string; puzzles: OrbPuzzle[] }
 
 const FAMILY_URL = 'https://sibbos.vercel.app/orbs.json'
+let lastGood: OrbSet[] | null = null
 
 /**
- * Returns the sets a room can play, by its settings: the public ones, then the family's for a Sibbos room. Throws when
- * the family's cannot be read, so a room never slides onto another set in the middle of a game.
+ * Returns the sets a room can play, by its settings: the public ones, then the family's for a Sibbos room. When the
+ * family's cannot be read it uses the last good copy, else throws, so a room never slides onto another set mid-game.
  */
 export async function setsFor(settings: unknown): Promise<OrbSet[]> {
   if ((settings as { site?: unknown } | null)?.site !== 'sibbos') return ORB_SETS
@@ -20,9 +21,10 @@ export async function setsFor(settings: unknown): Promise<OrbSet[]> {
     headers: { 'x-sibbos-key': env('sibbos', 'KEY') },
     next: { revalidate: 300 },
     signal: AbortSignal.timeout(5000),
-  })
-  if (!res.ok) throw new Error('Family set unavailable')
-  return [...ORB_SETS, ...((await res.json()) as OrbSet[])]
+  }).catch(() => null)
+  if (res?.ok) lastGood = (await res.json()) as OrbSet[]
+  if (!lastGood) throw new Error('Family set unavailable')
+  return [...ORB_SETS, ...lastGood]
 }
 
 export const ORB_SETS: OrbSet[] = [

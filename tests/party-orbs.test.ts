@@ -29,13 +29,16 @@ test('every set has 4 colors, reachable goals and answers that judge as right fo
   }
 })
 
-test('only a Sibbos room gets the family set, and a failed read is an error instead of another set', async () => {
+test('only a Sibbos room gets the family set, and a failed read never swaps it for another', async () => {
   const real = globalThis.fetch
+  const down = async () => new Response('', { status: 404 })
+  globalThis.fetch = down
+  await assert.rejects(setsFor({ site: 'sibbos' }))
   globalThis.fetch = async () => Response.json([{ name: 'Family', puzzles: [] }])
   assert.equal((await setsFor({})).length, ORB_SETS.length)
   assert.equal((await setsFor({ site: 'sibbos' })).at(-1)!.name, 'Family')
-  globalThis.fetch = async () => new Response('', { status: 404 })
-  await assert.rejects(setsFor({ site: 'sibbos' }))
+  globalThis.fetch = down
+  assert.equal((await setsFor({ site: 'sibbos' })).at(-1)!.name, 'Family')
   globalThis.fetch = real
 })
 

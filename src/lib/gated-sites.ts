@@ -47,3 +47,9 @@ export async function siteToken(site: Site): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${site}:${env(site, 'KEY')}`))
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
+
+/**
+ * Tells whether a request's browser has been let into a site, by its cookie.
+ */
+export const letIn = async (req: { cookies: { get(name: string): { value: string } | undefined } }, site: Site) =>
+  req.cookies.get(site)?.value === (await siteToken(site))

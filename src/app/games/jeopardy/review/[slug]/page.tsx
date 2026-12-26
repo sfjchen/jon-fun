@@ -178,7 +178,7 @@ export default function JeopardyReviewPage() {
         </nav>
       </header>
       {doc.people.map((p, pi) => (
-        <section key={p.name} id={`p-${p.name}`} className="scroll-mt-40 pt-6">
+        <section key={p.name} id={`p-${p.name}`} className="scroll-mt-60 pt-6">
           <div className="flex items-center gap-3">
             <h2 className="text-2xl font-bold">{p.name}</h2>
             <label className="text-sm text-ink-muted">
@@ -233,7 +233,7 @@ function Price(props: {
       return { ...x, cards: x.cards.map((c) => (c.id == id ? me : clash(c) ? { ...c, st: '' as const } : c)) }
     })
   return (
-    <div id={`p-${p.name}-${pr}`} className="scroll-mt-40 pt-4">
+    <div id={`p-${p.name}-${pr}`} className="scroll-mt-60 pt-4">
       <div className="flex items-baseline gap-2">
         <h3 className="text-lg font-bold text-ink-accent">${pr}</h3>
         {!showCuts && cuts > 0 && <span className="text-xs text-ink-muted">{cuts} cut</span>}
