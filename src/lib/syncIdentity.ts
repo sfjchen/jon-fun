@@ -66,8 +66,6 @@ export function saveDevicePlayer(player: DevicePlayer): void {
 const LEGACY_KEYS = ['daily_learn_sync_key', 'notes_sync_key']
 const LEGACY_IDS = ['daily_learn_user_id', 'notes_user_id', 'notes_device_label', 'sfjc_approved_key']
 const API = '/api/sync/identity'
-/** The owner key from before it was private. The server refuses it, so a device still on it syncs nothing. */
-export const RETIRED_KEY = 'sfjc'
 /** Set while the server says this browser is on the owner key. It only shows owner UI, the server checks the key. */
 const OWNER = 'sfjc_owner'
 export const SYNC_IDENTITY_CHANGED = 'sfjc-sync-identity-changed'
@@ -258,8 +256,6 @@ export function ensureSyncIdentity(): Promise<void> {
       ...(profile ? { player: profile } : {}),
     })
     if (!r) throw new Error('link failed')
-    // The new owner key opens the same account, so the daily log's first sync under it is not a join that can clash.
-    if (r.owner && read(`daily_learn_synced:${RETIRED_KEY}`)) write(`daily_learn_synced:${r.syncKey}`, '1')
     write(KEY, r.syncKey)
     write(OWNER, r.owner ? '1' : '')
     linked = r.devices ?? []

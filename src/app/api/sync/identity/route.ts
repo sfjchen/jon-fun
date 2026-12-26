@@ -5,14 +5,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
-import {
-  getDevice,
-  linkKey,
-  OWNER_LINK,
-  SYNC_COOKIE as COOKIE,
-  SYNC_DEVICES_TABLE,
-  type SyncDevice,
-} from '@/lib/syncAccess'
+import { getDevice, isOwnerKey, SYNC_COOKIE as COOKIE, SYNC_DEVICES_TABLE, type SyncDevice } from '@/lib/syncAccess'
 import { DEVICE_KINDS, tidyName, type DeviceKind, type LinkedDevice } from '@/lib/syncIdentity'
 import { likeName } from '@/lib/results'
 
@@ -71,7 +64,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid ids' }, { status: 400 })
     }
     const prev = await getDevice(did)
-    const { key, link } = linkKey(body.syncKey, prev?.sync_key)
+    const key = (body.syncKey ?? '').trim() || prev?.sync_key || ''
     if (
       body.player &&
       (typeof body.player.name !== 'string' ||
@@ -111,11 +104,11 @@ export async function POST(request: NextRequest) {
     }
     // The other devices on this key, newest first. The client shows them as proof the key links its devices, and a
     // device that joins without a name plays as the key's most recent one, so its daily games follow the key too.
-    const { data: others } = link
+    const { data: others } = key
       ? await supabaseAdmin
           .from(SYNC_DEVICES_TABLE)
           .select('player_name,player_group,device_kind,last_seen')
-          .eq('sync_key', link)
+          .eq('sync_key', key)
           .neq('device_id', did)
           .order('last_seen', { ascending: false })
           .limit(9)
@@ -130,12 +123,11 @@ export async function POST(request: NextRequest) {
     if (!player && named) player = { name: named.name, group: named.group }
     const kind = DEVICE_KINDS.find((k) => k === body.kind)
     if (kind) await tagKind(did, kind)
-    // A device whose retired key was dropped still updates its row, so the old link does not linger.
-    if (key || player || prev?.sync_key) {
+    if (key || player) {
       const label = (body.label ?? '').trim().slice(0, 80) || prev?.label || ''
       const row: SyncDevice = {
         device_id: did,
-        sync_key: link || null,
+        sync_key: key || null,
         label: player?.name || label,
         ...(kind ? { device_kind: kind } : {}),
         last_seen: new Date().toISOString(),
@@ -150,8 +142,8 @@ export async function POST(request: NextRequest) {
         syncKey: key,
         ...(player ? { player } : {}),
         ...(renamed || respelled ? { renamed: true } : {}),
-        ...(link ? { devices } : {}),
-        ...(link === OWNER_LINK ? { owner: true } : {}),
+        ...(key ? { devices } : {}),
+        ...(isOwnerKey(key) ? { owner: true } : {}),
       },
       { headers: { 'Cache-Control': 'private, no-store' } },
     )

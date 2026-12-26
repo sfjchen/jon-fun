@@ -11,9 +11,7 @@ Daily Learn, Notes, Reader and Jeopardy's recent boards share 1 sync identity (`
 - Data with no key lives under the device ID.
 - A device that links a key without a name takes the name the key's most recent device plays as, so its daily
   games follow the key. The link reply lists the key's other devices, which the Sync form shows.
-- The owner key is the `OWNER_SYNC_KEY` env var, never in this public repo. Its rows sit under user_id `sfjc`, the old
-  key, which is refused as a key. `sync_devices` stores `owner link` for its devices (`linkKey`), and a device ID never brings the key back, so it
-  is typed once per browser. A browser still on the old key syncs nothing and keeps its data until then. Owner-only features (Notes AI, Reader shelf deletes, Coming Soon tile, owner tags)
+- The owner key is the `OWNER_SYNC_KEY` env var. Owner-only features (Notes AI, Reader shelf deletes, Coming Soon tile, owner tags)
   check for it (`isOwnerKey` on the server, and `isOwnerDevice` on the client from the link reply).
 
 Merge rules: Daily Learn keeps the newest `updatedAt` per day, with empty text as a delete tombstone. Devices on
