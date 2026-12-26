@@ -2778,6 +2778,22 @@
   border: 1px solid var(--base-medium);
   border-radius: 0;
 }
+[data-puzzle-id='map-words'] .bijection-card-ghost .marker-blank {
+  max-width: calc(4em / 3);
+  vertical-align: -0.1em;
+}
+[data-puzzle-id='map-words'] .bijection-strip {
+  flex-direction: column;
+  gap: 0;
+}
+[data-puzzle-id='map-words'] .bijection-strip-slot {
+  width: 100%;
+  min-height: 2.25rem;
+}
+[data-puzzle-id='map-words'] .bijection-strip-arrow {
+  rotate: 90deg;
+}
+
 :is([data-puzzle-id='math-symbols'], [data-puzzle-id='math-symbols-ii'], [data-puzzle-id='math-symbols-iii'])
   .bijection-container {
   container-type: inline-size;
