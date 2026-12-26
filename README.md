@@ -60,7 +60,7 @@ Set in `.env.local` locally (macOS Keychain via `kc` on the owner's Mac) and in 
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` (recommended, server routes that bypass RLS)
 - `OPENROUTER_API_KEY` or `GEMINI_API_KEY` / `GOOGLE_GENERATIVE_AI_API_KEY` (Notes AI, e-reader hints and embeddings)
-- `SFJC_SYNC_PASSWORD` (optional, retired owner password, see `docs/SYNC.md`)
+- `OWNER_SYNC_KEY` (the owner's sync key, see `docs/SYNC.md`)
 - `NOTES_ACTIVE_DOMAIN` (optional, default Notes knowledge domain)
 - `TMR_ADMIN_SECRET`, `DAILY_LEARN_ADMIN_SECRET`, `HOME_COMING_SOON_EDIT_SECRET`, `JEOPARDY_LIBRARY_PASSCODE` (optional admin gates)
 - `CRON_SECRET` (required, every cron route rejects all calls without it), `CLEANUP_API_KEY` (optional, manual cleanup)

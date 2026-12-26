@@ -36,7 +36,7 @@ e2e/notes*.spec.ts          E2E, mocks in e2e/helpers/notes-mock.ts
 - Pull merges per session, newest `updatedAt` wins, then pushes the merged set.
 - Pull on page load, tab visible (>=30s since last pull), every 5m visible / 1h hidden, and explicit save.
 - Cloud push drops screenshots over 200KB (`stripScreenshotsForSync`). Local copy is kept.
-- AI routes require the owner secret when `SFJC_SYNC_PASSWORD` is set.
+- AI routes require the owner key (`OWNER_SYNC_KEY`).
 
 ## localStorage keys
 

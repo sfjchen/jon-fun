@@ -31,10 +31,11 @@ export async function waitForNotesEditor(page: Page): Promise<void> {
 
 /** Stub Notes sync, lookup, embed, glossary, and sources routes for offline E2E. `owner` makes this an owner device. */
 export async function mockNotesApi(page: Page, opts?: { owner?: boolean }): Promise<void> {
-  await mockSyncIdentity(page)
+  await mockSyncIdentity(page, opts?.owner)
   if (opts?.owner) {
     await page.addInitScript(() => {
-      localStorage.setItem('sfjc_sync_key', 'sfjc')
+      localStorage.setItem('sfjc_sync_key', 'owner-test-key')
+      localStorage.setItem('sfjc_owner', '1')
     })
   }
   /** Skip the first-visit welcome note so specs start on an empty note. */

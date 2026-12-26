@@ -4,15 +4,15 @@
 import type { Page } from '@playwright/test'
 
 /**
- * Stubs GET/POST `/api/sync/identity` (GET restores nothing and POST echoes the key) and `/api/sync/state`, which
+ * Stubs GET/POST `/api/sync/identity` (GET restores nothing and POST echoes the key, as the owner's with `owner`) and `/api/sync/state`, which
  * stores and returns nothing, so specs leave no rows behind.
  */
-export async function mockSyncIdentity(page: Page): Promise<void> {
+export async function mockSyncIdentity(page: Page, owner = false): Promise<void> {
   await page.route('**/api/sync/identity', async (route) => {
     const req = route.request()
     const body =
       req.method() === 'POST'
-        ? { syncKey: (req.postDataJSON() as { syncKey?: string }).syncKey ?? '' }
+        ? { syncKey: (req.postDataJSON() as { syncKey?: string }).syncKey ?? '', owner }
         : { syncKey: '', deviceId: '' }
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
   })

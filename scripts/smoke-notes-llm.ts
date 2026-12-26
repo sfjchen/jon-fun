@@ -33,7 +33,7 @@ const gKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_
 type Case = { label: string; run: () => Promise<{ ok: boolean; detail: string }> }
 
 async function testDeployRoute(mode: 'line' | 'section'): Promise<{ ok: boolean; detail: string }> {
-  const syncPassword = process.env.SFJC_SYNC_PASSWORD ?? ''
+  const userId = process.env.OWNER_SYNC_KEY ?? ''
   const body =
     mode === 'line'
       ? {
@@ -42,7 +42,7 @@ async function testDeployRoute(mode: 'line' | 'section'): Promise<{ ok: boolean;
           context: 'fund returns MOIC?',
           conversation: [],
           mode: 'lookup',
-          syncPassword,
+          userId,
         }
       : {
           type: 'section',
@@ -50,7 +50,7 @@ async function testDeployRoute(mode: 'line' | 'section'): Promise<{ ok: boolean;
           context: 'LP stakes\nGP fee structure',
           conversation: [],
           mode: 'lookup',
-          syncPassword,
+          userId,
         }
   const res = await fetch(`${base}/api/notes/lookup`, {
     method: 'POST',

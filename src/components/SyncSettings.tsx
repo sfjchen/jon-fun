@@ -14,6 +14,7 @@ import {
   getDevicePlayer,
   getLinkedDevices,
   getSyncKey,
+  RETIRED_KEY,
   saveDevicePlayer,
   SYNC_IDENTITY_CHANGED,
   type LinkedDevice,
@@ -83,6 +84,11 @@ export default function SyncSettings({
     setBusy(true)
     setStatus(null)
     await connectSyncKey(keyInput)
+    if (getSyncKey() === RETIRED_KEY) {
+      setStatus({ ok: false, message: 'That key was replaced and no longer works.' })
+      setBusy(false)
+      return
+    }
     setStatus(await onSync())
     setBusy(false)
     const Cred = (window as { PasswordCredential?: new (d: { id: string; password: string }) => Credential })
@@ -159,11 +165,13 @@ export default function SyncSettings({
           {/* Waits for the device's link, since the server render and a key restored after load both read no key. */}
           {!linked.now
             ? 'Checking this device…'
-            : !key
-              ? 'No sync key yet. This device keeps its own copy.'
-              : linked.devices.length
-                ? `Synced with ${linked.devices.map((d) => `${d.kind ?? 'device'} (${ago(d.lastSeen, linked.now)})`).join(', ')}.`
-                : 'Synced. No other device uses this key yet, so type it on your other device.'}
+            : key === RETIRED_KEY
+              ? 'Your sync key was replaced. Type the new one to sync this device again.'
+              : !key
+                ? 'No sync key yet. This device keeps its own copy.'
+                : linked.devices.length
+                  ? `Synced with ${linked.devices.map((d) => `${d.kind ?? 'device'} (${ago(d.lastSeen, linked.now)})`).join(', ')}.`
+                  : 'Synced. No other device uses this key yet, so type it on your other device.'}
         </p>
         {linked.now > 0 && key && other && (
           <p>
