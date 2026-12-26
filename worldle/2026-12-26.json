@@ -1,0 +1,304 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-26",
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-26.json",
+  "payload": {
+    "countryCode": "IE",
+    "landmarkData": {
+      "landmarkCode": 483,
+      "imageCode": 2
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "IM",
+        "GB"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 324,
+            "name": "Dublin",
+            "acceptedNames": [
+              "Dublin",
+              "Dublín",
+              "ダブリン"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-324"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Dublin",
+        "toCountryCode": "IM",
+        "toCountryName": "Isle of Man",
+        "toCapitalName": "Douglas",
+        "targetBearingDeg": 52,
+        "targetDistanceKm": 147
+      },
+      "flag": {
+        "choices": [
+          "BE",
+          "GG",
+          "IM",
+          "JE",
+          "FO",
+          "GB",
+          "NL",
+          "IE"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "top20WorldHeritageSites",
+            "nato",
+            "observesDST",
+            "isMonarchy"
+          ],
+          "answer": "observesDST"
+        },
+        "general": {
+          "question": "The traditional Irish instrument often associated with Celtic music is the _______.",
+          "choices": [
+            "Harp",
+            "Flute",
+            "Fiddle",
+            "Bagpipe"
+          ],
+          "answer": "Harp"
+        },
+        "history": {
+          "question": "The 1916 armed insurrection in Dublin against British rule is famously known as the _______.",
+          "choices": [
+            "Easter Rising",
+            "Spring Uprising",
+            "Emerald Revolt",
+            "Ulster March"
+          ],
+          "answer": "Easter Rising"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 483,
+        "imageCode": 2,
+        "name": "Cliffs of Moher",
+        "imageChoices": [
+          {
+            "landmarkCode": 483,
+            "imageCode": 2,
+            "countryCode": "IE",
+            "name": "Cliffs of Moher"
+          },
+          {
+            "landmarkCode": 713,
+            "imageCode": 1,
+            "countryCode": "NG",
+            "name": "Gidan Rumfa"
+          },
+          {
+            "landmarkCode": 319,
+            "imageCode": 1,
+            "countryCode": "EE",
+            "name": "St. Olaf's Church"
+          },
+          {
+            "landmarkCode": 476,
+            "imageCode": 1,
+            "countryCode": "IR",
+            "name": "Vakil Mosque"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 777,
+            "imageCode": 1,
+            "countryCode": "PR",
+            "name": "Arecibo Observatory"
+          },
+          {
+            "landmarkCode": 84,
+            "imageCode": 2,
+            "countryCode": "BS",
+            "name": "Paradise Island"
+          },
+          {
+            "landmarkCode": 928,
+            "imageCode": 1,
+            "countryCode": "TH",
+            "name": "The Grand Palace"
+          },
+          {
+            "landmarkCode": 593,
+            "imageCode": 2,
+            "countryCode": "MO",
+            "name": "Ruins of St. Paul's"
+          },
+          {
+            "landmarkCode": 483,
+            "imageCode": 2,
+            "countryCode": "IE",
+            "name": "Cliffs of Moher"
+          },
+          {
+            "landmarkCode": 866,
+            "imageCode": 1,
+            "countryCode": "SI",
+            "name": "Lake Bled"
+          },
+          {
+            "landmarkCode": 684,
+            "imageCode": 2,
+            "countryCode": "MM",
+            "name": "Shwedagon Pagoda"
+          },
+          {
+            "landmarkCode": 503,
+            "imageCode": 1,
+            "countryCode": "CI",
+            "name": "National Museum of Costume"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "MV",
+          "EH",
+          "IE",
+          "MY",
+          "GS",
+          "SX",
+          "JE",
+          "ET"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "eng",
+            "name": "English",
+            "percentage": 93.1,
+            "phrase": "My name is"
+          },
+          {
+            "code": "gle",
+            "name": "Irish",
+            "percentage": 2.52,
+            "phrase": "Is ainm dom"
+          }
+        ],
+        "choices": [
+          {
+            "code": "eng",
+            "name": "English"
+          },
+          {
+            "code": "gle",
+            "name": "Irish"
+          },
+          {
+            "code": "mnw",
+            "name": "Mon"
+          },
+          {
+            "code": "msa",
+            "name": "Malay"
+          },
+          {
+            "code": "kck",
+            "name": "Kalanga"
+          },
+          {
+            "code": "bsy",
+            "name": "Bisaya"
+          },
+          {
+            "code": "urd",
+            "name": "Urdu"
+          },
+          {
+            "code": "mah",
+            "name": "Marshallese"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 127837,
+        "bracket": "$90K+"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 5525600,
+          "bracket": "5 - 8 million",
+          "choices": [
+            "< 3 million",
+            "3 - 5 million",
+            "5 - 8 million",
+            "8+ million"
+          ]
+        },
+        "currency": {
+          "name": "Euro",
+          "choices": [
+            "Pound",
+            "Euro",
+            "Dollar",
+            "Krona"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 324,
+          "name": "Dublin",
+          "population": 592713
+        },
+        {
+          "index": 325,
+          "name": "Cork",
+          "population": 224004
+        },
+        {
+          "index": 326,
+          "name": "Limerick",
+          "population": 102287
+        },
+        {
+          "index": 327,
+          "name": "Galway",
+          "population": 85910
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "DK",
+            "name": "Denmark",
+            "size": 43094
+          },
+          {
+            "code": "IE",
+            "name": "Ireland",
+            "size": 70273
+          }
+        ],
+        "largestCode": "IE"
+      }
+    }
+  }
+}

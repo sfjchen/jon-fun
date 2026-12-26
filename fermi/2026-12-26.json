@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 153,
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q802",
+        "prompt": "How many words are sung and rapped in the musical Hamilton?",
+        "unit": "words",
+        "answer": 20520,
+        "source": "FiveThirtyEight cast album word count"
+      },
+      {
+        "id": "q770",
+        "prompt": "How much did Americans spend on holiday shopping in November and December 2025?",
+        "unit": "dollars",
+        "answer": 972000000000,
+        "source": "NRF holiday sales, Nov-Dec 2025",
+        "qualifier": "Count all retail spending (cars, gas and restaurants excluded)."
+      },
+      {
+        "id": "q682",
+        "prompt": "How many Mini Babybel cheeses would fit inside a MINI Cooper?",
+        "unit": "Babybels",
+        "answer": 73000,
+        "source": "EPA fueleconomy.gov and Bel Group"
+      }
+    ]
+  }
+}

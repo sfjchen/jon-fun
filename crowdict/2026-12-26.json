@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 73,
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://crowdict.com/archive/73",
+  "payload": {
+    "prompts": [
+      {
+        "id": "energy-drink-brand",
+        "text": "Name an energy drink brand",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Red Bull",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Monster Energy",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Celsius",
+            "band": 3
+          },
+          {
+            "aid": 118,
+            "canonical": "Gatorade",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Rockstar Energy",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Prime Energy",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Ghost Energy",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Bang Energy",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "5-hour Energy",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Alani Nu",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.547
+          ],
+          [
+            1,
+            0.295
+          ],
+          [
+            3,
+            0.039
+          ],
+          [
+            118,
+            0.039
+          ],
+          [
+            2,
+            0.014
+          ]
+        ],
+        "others": 0.066
+      },
+      {
+        "id": "european-capital",
+        "text": "Name a capital city in Europe",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Paris",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "London",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Rome",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Berlin",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Madrid",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Moscow",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Amsterdam",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Athens",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Dublin",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Prague",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.29
+          ],
+          [
+            0,
+            0.215
+          ],
+          [
+            2,
+            0.11
+          ],
+          [
+            3,
+            0.075
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.26
+      },
+      {
+        "id": "dfd-soup",
+        "text": "Name a kind of soup",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Chicken noodle soup",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Tomato soup",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Chicken soup",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Vegetable soup",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Clam chowder",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "French onion soup",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Minestrone",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Potato soup",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Ramen",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Broccoli and cheddar soup",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.2
+          ],
+          [
+            0,
+            0.12
+          ],
+          [
+            4,
+            0.07
+          ],
+          [
+            2,
+            0.07
+          ],
+          [
+            9,
+            0.05
+          ]
+        ],
+        "others": 0.49
+      },
+      {
+        "id": "texas-city",
+        "text": "Name a city in Texas",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Houston",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Dallas",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Austin",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "San Antonio",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "El Paso",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Fort Worth",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Waco",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Galveston",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Corpus Christi",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Amarillo",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.215
+          ],
+          [
+            1,
+            0.205
+          ],
+          [
+            2,
+            0.19
+          ],
+          [
+            3,
+            0.12
+          ],
+          [
+            4,
+            0.04
+          ]
+        ],
+        "others": 0.23
+      },
+      {
+        "id": "superhero-team",
+        "text": "Name a superhero team from comics",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Avengers",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Justice League",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "X-Men",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Fantastic Four",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Guardians of the Galaxy",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Teen Titans",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Teenage Mutant Ninja Turtles",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Suicide Squad",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Umbrella Academy",
+            "band": 1
+          },
+          {
+            "aid": 25,
+            "canonical": "Big Hero 6",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.315
+          ],
+          [
+            1,
+            0.215
+          ],
+          [
+            2,
+            0.18
+          ],
+          [
+            3,
+            0.095
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.145
+      },
+      {
+        "id": "castle-or-palace",
+        "text": "Name a famous castle or palace",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Buckingham Palace",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Versailles",
+            "band": 3
+          },
+          {
+            "aid": 44,
+            "canonical": "Cinderella Castle",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Windsor Castle",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Neuschwanstein Castle",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Forbidden City",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Edinburgh Castle",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Tower of London",
+            "band": 1
+          },
+          {
+            "aid": 99,
+            "canonical": "Sleeping Beauty Castle",
+            "band": 1
+          },
+          {
+            "aid": 127,
+            "canonical": "Hogwarts Castle",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.275
+          ],
+          [
+            2,
+            0.08
+          ],
+          [
+            44,
+            0.075
+          ],
+          [
+            1,
+            0.07
+          ],
+          [
+            3,
+            0.055
+          ]
+        ],
+        "others": 0.445
+      },
+      {
+        "id": "elton-john-song",
+        "text": "Name an Elton John song",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Rocket Man",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Tiny Dancer",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Your Song",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Candle in the Wind",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Goodbye Yellow Brick Road",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "I'm Still Standing",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Bennie and the Jets",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Crocodile Rock",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Can You Feel the Love Tonight",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Don't Go Breaking My Heart",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.125
+          ],
+          [
+            2,
+            0.1
+          ],
+          [
+            1,
+            0.09
+          ],
+          [
+            3,
+            0.085
+          ],
+          [
+            7,
+            0.055
+          ]
+        ],
+        "others": 0.545
+      },
+      {
+        "id": "gift-for-dad",
+        "text": "Name a gift you might give your father",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Tie",
+            "band": 4
+          },
+          {
+            "aid": 12,
+            "canonical": "Gift card",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Tools",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Socks",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Watch",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Wallet",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Whisky",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Beer",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Mug",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Shirt",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.15
+          ],
+          [
+            12,
+            0.08
+          ],
+          [
+            6,
+            0.06
+          ],
+          [
+            1,
+            0.05
+          ],
+          [
+            3,
+            0.05
+          ]
+        ],
+        "others": 0.61
+      },
+      {
+        "id": "dfd-melon",
+        "text": "Name a kind of melon",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Watermelon",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cantaloupe",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Honeydew",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Muskmelon",
+            "band": 2
+          },
+          {
+            "aid": 31,
+            "canonical": "Seedless Watermelon",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Bitter Melon",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Winter Melon",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Casaba",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Crenshaw",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Persian Melon",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.5
+          ],
+          [
+            1,
+            0.25
+          ],
+          [
+            2,
+            0.14
+          ],
+          [
+            4,
+            0.02
+          ],
+          [
+            31,
+            0.01
+          ]
+        ],
+        "others": 0.08
+      },
+      {
+        "id": "blood-or-heart-term",
+        "text": "Name a part of the human heart or circulatory system",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 53,
+            "canonical": "Heart",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Vein",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Aorta",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Artery",
+            "band": 2
+          },
+          {
+            "aid": 50,
+            "canonical": "Blood",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Ventricle",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Atrium",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Valve",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Vena cava",
+            "band": 1
+          },
+          {
+            "aid": 54,
+            "canonical": "Blood vessel",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            53,
+            0.244
+          ],
+          [
+            2,
+            0.183
+          ],
+          [
+            0,
+            0.139
+          ],
+          [
+            1,
+            0.103
+          ],
+          [
+            50,
+            0.08
+          ]
+        ],
+        "others": 0.251
+      }
+    ],
+    "boardVersion": "b1bde38fb908"
+  }
+}

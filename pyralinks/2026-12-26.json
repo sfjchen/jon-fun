@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-26",
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "vita"
+      },
+      {
+        "text": "min",
+        "clue": "nutrient essential for normal growth and body function"
+      },
+      {
+        "text": "l",
+        "clue": "essential for life; critically important"
+      },
+      {
+        "text": "cer",
+        "clue": "machine for grinding meat, chiefly a British term"
+      },
+      {
+        "text": "ty",
+        "clue": "having a cool fresh flavor or scent"
+      },
+      {
+        "text": "op",
+        "clue": "cut off branches or limbs"
+      },
+      {
+        "text": "aw",
+        "clue": "rule made and enforced by a government"
+      },
+      {
+        "text": "tify",
+        "clue": "officially confirm or attest to something"
+      },
+      {
+        "text": "tainty",
+        "clue": "state of being completely sure about something"
+      },
+      {
+        "text": "pify",
+        "clue": "be a classic example of something"
+      },
+      {
+        "text": "phus",
+        "clue": "severe infectious disease spread by lice"
+      },
+      {
+        "text": "pose",
+        "clue": "act or argue against something"
+      },
+      {
+        "text": "aque",
+        "clue": "not allowing light to pass through"
+      },
+      {
+        "text": "ry",
+        "clue": "off course or not as planned"
+      },
+      {
+        "text": "are",
+        "clue": "having knowledge or perception of a situation"
+      }
+    ]
+  }
+}

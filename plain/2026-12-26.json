@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 70,
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://playplain.app/archive/70",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many cards are in a standard deck, without jokers?",
+        "reveal": "Round 1 · Everyday Numbers\nHow many cards are in a standard deck, without jokers?\nThe answer\n52 cards\nThat's 13 cards in each of the four suits."
+      },
+      {
+        "prompt": "In what year did the Titanic sink?",
+        "reveal": "Round 2 · Famous Moments\nIn what year did the Titanic sink?\nThe answer\n1912\nIt struck an iceberg at 23:40 on 14 April and sank less than three hours later."
+      },
+      {
+        "prompt": "How long does a pet dog live on average?",
+        "reveal": "Round 3 · Body & Mind\nHow long does a pet dog live on average?\nThe answer\n13 years\nSmaller dogs usually live longer than bigger ones."
+      },
+      {
+        "prompt": "What is the population of Vancouver (city proper)?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nWhat is the population of Vancouver (city proper)?\nThe answer\n740K people\nToday in 2006, Nate was born there! Happy birthday from the Jetish Team! We wish you a wonderful day!"
+      },
+      {
+        "prompt": "How long is a marathon?",
+        "reveal": "Round 5 · Sport by Numbers\nHow long is a marathon?\nThe answer\n42 km\nIt wasn't always the same: the Olympic marathon of 1912 was 40.2 km."
+      },
+      {
+        "prompt": "How many trees are alive on Earth?",
+        "reveal": "Round 6 · Planet & Space\nHow many trees are alive on Earth?\nThe answer\n3.04T trees\nA 2015 study counted them: that was about 422 trees for every person."
+      },
+      {
+        "prompt": "How many bones does an adult human have?",
+        "reveal": "Round 7 · Body & Mind · Finale\nHow many bones does an adult human have?\nThe answer\n206 bones\nNewborns have 275 to 300. Many of them fuse together as they grow."
+      }
+    ]
+  }
+}

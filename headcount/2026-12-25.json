@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 66,
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://headcountgame.com/archive/66",
+  "payload": {
+    "date": "2026-12-25",
+    "party": {
+      "date": "2026-12-25",
+      "number": 66,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you open one present on Christmas Eve?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            58,
+            42
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best Christmas movie?",
+          "options": [
+            "Home Alone",
+            "The Grinch",
+            "Elf",
+            "Don't watch them"
+          ],
+          "crowd": [
+            44,
+            25,
+            23,
+            8
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "Honestly, how many days do your bedsheets go before you change them?",
+          "unit": "days",
+          "median": 14
+        },
+        {
+          "type": "underdog",
+          "text": "What's on top of your tree?",
+          "options": [
+            "Star",
+            "Angel",
+            "No tree",
+            "Bow"
+          ],
+          "crowd": [
+            64,
+            15,
+            13,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How often do you cook dinner?",
+          "options": [
+            "A few nights",
+            "Most nights",
+            "Rarely"
+          ],
+          "crowd": [
+            41,
+            36,
+            23
+          ]
+        }
+      ]
+    }
+  }
+}

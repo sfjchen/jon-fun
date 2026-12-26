@@ -1,0 +1,365 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 29,
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "local-suitable-sugarcane",
+          "name": "Suitability for growing sugarcane",
+          "definition": "How well local conditions suit this crop according to the 2024 model. A high score does not mean the crop is grown here. Places without data stay flat.",
+          "legend": [
+            "0",
+            "1"
+          ],
+          "source": "Wang and Dong, Global crop suitability",
+          "licence": "CC BY 4.0",
+          "group": "earth"
+        },
+        "choices": [
+          {
+            "id": "local-tropt",
+            "name": "Temperature at the tropopause",
+            "definition": "Temperature at the top of the lowest layer of the atmosphere. Based on 2001–2020 averages.",
+            "legend": [
+              "-81.91°C or less",
+              "-54.05°C or more"
+            ],
+            "source": "NASA POWER MERRA-2",
+            "licence": "NASA open data",
+            "group": "earth"
+          },
+          {
+            "id": "local-suitable-sugarcane",
+            "name": "Suitability for growing sugarcane",
+            "definition": "How well local conditions suit this crop according to the 2024 model. A high score does not mean the crop is grown here. Places without data stay flat.",
+            "legend": [
+              "0",
+              "1"
+            ],
+            "source": "Wang and Dong, Global crop suitability",
+            "licence": "CC BY 4.0",
+            "group": "earth"
+          },
+          {
+            "id": "local-near-eclipse-1919",
+            "name": "Distance to the 1919 total solar eclipse path",
+            "definition": "Straight-line distance to the path of totality on 29 May 1919, where the Moon covered the whole Sun. Photographs of this eclipse were the first to support Einstein’s theory of gravity.",
+            "legend": [
+              "0 km",
+              "10,900 km or more"
+            ],
+            "source": "Eclipse Predictions by Fred Espenak, NASA’s GSFC",
+            "licence": "free to use with credit",
+            "group": "distance"
+          },
+          {
+            "id": "local-range-taxidea-taxus",
+            "name": "American badger range",
+            "definition": "Percentage of land within 350 km in the mapped range of Taxidea taxus. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": 41.3,
+              "lon": -105.5
+            }
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-range-viverricula-indica",
+          "name": "Small Indian civet range",
+          "definition": "Percentage of land within 350 km in the mapped range of Viverricula indica. This measures range, not abundance.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "Faurby et al., PHYLACINE 1.2",
+          "licence": "CC0",
+          "group": "wildlife",
+          "focus": {
+            "lat": 22.3,
+            "lon": 93.8
+          }
+        },
+        "choices": [
+          {
+            "id": "local-plants-cyperaceae",
+            "name": "Sedge species",
+            "definition": "How many species of the family Cyperaceae are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "326 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-plants-carex",
+            "name": "Carex sedge species",
+            "definition": "How many species of the genus Carex are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "156 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "cauliflower",
+            "name": "Cauliflower and broccoli fields",
+            "definition": "Share of the land harvested for cauliflower and broccoli, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "local-range-viverricula-indica",
+            "name": "Small Indian civet range",
+            "definition": "Percentage of land within 350 km in the mapped range of Viverricula indica. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": 22.3,
+              "lon": 93.8
+            }
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-plants-erica",
+          "name": "Heath species",
+          "definition": "How many species of the genus Erica are native to each botanical region: a country, or a state or province of a large one.",
+          "legend": [
+            "0 species",
+            "21 species or more"
+          ],
+          "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+          "licence": "CC BY 3.0",
+          "group": "plants"
+        },
+        "choices": [
+          {
+            "id": "local-plants-erica",
+            "name": "Heath species",
+            "definition": "How many species of the genus Erica are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "21 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-range-tragelaphus-strepsiceros",
+            "name": "Greater kudu range",
+            "definition": "Percentage of land within 350 km in the mapped range of Tragelaphus strepsiceros. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": -8.6,
+              "lon": 30.9
+            }
+          },
+          {
+            "id": "so2-power",
+            "name": "Sulphur dioxide from power stations",
+            "definition": "Tonnes a year of sulphur dioxide from power stations (EDGAR sector ENE), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "76 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "ryefor",
+            "name": "Fodder rye fields",
+            "definition": "Share of the land harvested for rye grown for fodder, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.98% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-power-prectotcorr-sum-may",
+          "name": "Rain and snow in May",
+          "definition": "Average precipitation in May. Based on 2001–2020 averages.",
+          "legend": [
+            "0.46 mm or less",
+            "260 mm or more"
+          ],
+          "source": "NASA POWER MERRA-2",
+          "licence": "NASA open data",
+          "group": "earth"
+        },
+        "choices": [
+          {
+            "id": "local-near-sahel",
+            "name": "Distance to the Sahel",
+            "definition": "Straight-line distance to the Sahel.",
+            "legend": [
+              "0 km",
+              "11,300 km or more"
+            ],
+            "source": "Natural Earth",
+            "licence": "public domain",
+            "group": "distance"
+          },
+          {
+            "id": "local-power-prectotcorr-sum-may",
+            "name": "Rain and snow in May",
+            "definition": "Average precipitation in May. Based on 2001–2020 averages.",
+            "legend": [
+              "0.46 mm or less",
+              "260 mm or more"
+            ],
+            "source": "NASA POWER MERRA-2",
+            "licence": "NASA open data",
+            "group": "earth"
+          },
+          {
+            "id": "mixedgrass",
+            "name": "Mixed grass and legume fields",
+            "definition": "Share of the land harvested for mixed grasses and legumes for fodder, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.99% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "local-plants-berberis",
+            "name": "Barberry species",
+            "definition": "How many species of the genus Berberis are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "33 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-plants-salvia",
+          "name": "Sage species",
+          "definition": "How many species of the genus Salvia are native to each botanical region: a country, or a state or province of a large one.",
+          "legend": [
+            "0 species",
+            "57 species or more"
+          ],
+          "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+          "licence": "CC BY 3.0",
+          "group": "plants"
+        },
+        "choices": [
+          {
+            "id": "local-plants-viscum",
+            "name": "Mistletoe species",
+            "definition": "How many species of the genus Viscum are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "12 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-near-country-ir",
+            "name": "Distance to Iran",
+            "definition": "Straight-line distance to Iran. Zero inside the country.",
+            "legend": [
+              "0 km",
+              "12,700 km or more"
+            ],
+            "source": "Natural Earth and Wikidata",
+            "licence": "public domain",
+            "group": "distance"
+          },
+          {
+            "id": "local-power-t2m-range-apr",
+            "name": "Gap between day and night in April",
+            "definition": "Average difference between a day’s high and low in April. Based on 2001–2020 averages.",
+            "legend": [
+              "3.44°C or less",
+              "17.44°C or more"
+            ],
+            "source": "NASA POWER MERRA-2",
+            "licence": "NASA open data",
+            "group": "earth"
+          },
+          {
+            "id": "local-plants-salvia",
+            "name": "Sage species",
+            "definition": "How many species of the genus Salvia are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "57 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          }
+        ]
+      }
+    ]
+  }
+}

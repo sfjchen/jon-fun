@@ -1,0 +1,242 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 918,
+  "sourceDate": "2026-12-26",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December26.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-26-babbage",
+        "title": "The Store and the Mill",
+        "name": "London, England",
+        "orangeText": "The world's first underground railway opened here in 1863.",
+        "showTriviaPicture": "./assets/December26/babbage1.jpeg",
+        "credit": "Samuel Laurence / National Portrait Gallery, London",
+        "p2": "./assets/December26/babbage2.jpeg",
+        "c2": "Georg von Vega / Houghton Library, Harvard",
+        "p3": "./assets/December26/babbage3.jpeg",
+        "c3": "Science Museum London / CC BY-SA 2.0",
+        "p4": "./assets/December26/babbage3.jpeg",
+        "c4": "Science Museum London / CC BY-SA 2.0",
+        "p5": "./assets/December26/babbage4.jpeg",
+        "c5": "Science Museum London / CC BY-SA 2.0",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "labelLat": 42,
+        "labelLng": -35,
+        "trivia": "Charles Babbage, born December 26, 1791, in London, England, the son of a wealthy banker. When he was 10, he had a severe fever that nearly killed him. He studied math, went to college, and when he was 20, he co-founded the Analytical Society to help modernize teaching mathematics in Britain. (p)By the early 1800s, we knew how to do some pretty intense math ... but there were no calculators. What's the cosine of 30°? Or worse, 30.1°? People had to figure it out over and over again. Eventually, massive books were published with math tables ... but all the math was calculated by hand, so there were mistakes everywhere.(p)Charles decided he wanted to make a machine to do calculations. In 1822, he demonstrated a small working model, and the British government agreed to fund the construction of a full-sized version. It would contain 25,000 precision-made parts and weigh ~four tons. Charles thought he could build it in three years. (p)The parts were extremely expensive to make. 10 years later, after the project had burned through ~17,500 pounds (millions in today's dollars), his lead engineer quit. Charles had figured out a better idea anyway ... he had a new design with a \"store\" (memory), a \"mill\" (the processor), and a system of punched cards (software). He'd essentially designed a computer. In 1834. (p)Charles died in 1871 without completing either machine.(n)(n)114 years later, engineers at London's Science Museum decided to find out whether his design would actually work. Using his original drawings for an improved version of his machine, they manufactured the thousands of mechanical parts. In 1991, they finished ... and it worked! It could perform calculations to 31 digits of precision.",
+        "sources": [
+          "https://www.computerhistory.org/babbage/engines/",
+          "https://www.computerhistory.org/babbage/modernsequel/",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Babbage/"
+        ]
+      },
+      {
+        "id": "2026-12-26-somerville",
+        "title": "No More Candles",
+        "name": "Edinburgh, Scotland",
+        "orangeText": "Its castle sits on the plug of an extinct volcano.",
+        "showTriviaPicture": "./assets/December26/mary1.jpeg",
+        "credit": "John Jackson / Wikimedia Commons",
+        "p2": "./assets/December26/mary1.jpeg",
+        "c2": "John Jackson / Wikimedia Commons",
+        "p3": "./assets/December26/mary2.jpeg",
+        "c3": "Thomas Phillips / National Galleries of Scotland",
+        "p4": "./assets/December26/mary2.jpeg",
+        "c4": "Thomas Phillips / National Galleries of Scotland",
+        "lat": 55.9533,
+        "lng": -3.1883,
+        "labelLat": 45,
+        "labelLng": 35,
+        "trivia": "Mary Somerville, born December 26, 1780, in Jedburgh, Scotland. As a teenager, Mary became fascinated by math. She started reading for fun, but her parents were worried that all that studying might damage a woman's mind. She would wait until everyone went to bed, then open the books by candlelight. Eventually, her mother took her candles away. So Mary would lie in bed, in the dark, working through math problems in her head.(p)At 23, Mary got married. Her husband didn't really care for his wife being educated ... but when he died 3 years later, he left her financially independent.(n)(n)In 1812, she married a physician named William Somerville. William thought Mary was brilliant, and he was immensely proud of her. He helped her find books and introduced her to some of Britain's leading scientists.(p)In 1834, she published a book explaining how discoveries in different branches of science were connected. A book reviewer introduced a brand new word for people like her ... \"scientist\".(p)Mary became an internationally respected mathematician. Her book sold 17,500 copies over 10 editions. It was her publisher's best-selling science book ever ... until 25 years later, when some guy named Charles Darwin published \"On the Origin of Species\".(p)Mary also studied astronomy. She wrote how Uranus didn't move quite like math would predict. She suggested that the gravitational pull of an undiscovered planet might explain it ... her book inspired a young mathematician named John Couch Adams to calculate where that planet might be.(n)(n)In 1846, that planet was discovered. Neptune.",
+        "sources": [
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Somerville/",
+          "https://mathshistory.st-andrews.ac.uk/DNB/Somerville.html",
+          "https://physicstoday.aip.org/features/mary-somervilles-vision-of-science"
+        ]
+      },
+      {
+        "id": "2026-12-26-butcher",
+        "title": "Pampered Dogs",
+        "name": "Denali, Alaska, USA",
+        "orangeText": "First climbed to its true summit in 1913.",
+        "showTriviaPicture": "./assets/December26/butcher1.jpeg",
+        "credit": "Academy of Achievement",
+        "p2": "./assets/December26/butcher1.jpeg",
+        "c2": "Academy of Achievement",
+        "p3": "./assets/December26/butcher2.jpeg",
+        "c3": "ArcticHokie / CC BY-SA 3.0",
+        "p4": "./assets/December26/butcher3.jpeg",
+        "c4": "Lisa Hupp / USFWS",
+        "p5": "./assets/December26/butcher3.jpeg",
+        "c5": "Lisa Hupp / USFWS",
+        "lat": 63.0692,
+        "lng": -151.007,
+        "labelLat": 40,
+        "labelLng": -115,
+        "trivia": "Susan Butcher, born December 26, 1954, in Cambridge, Massachusetts. She loved dogs as a child and studied veterinary technology. She wanted a life far from cities, and in her early 20s, she moved to Alaska. She lived in a tiny cabin in the wilderness. Her nearest neighbor was 40 miles away. She started training sled dogs on remote trails where she could run for miles without seeing another person.(p)In 1978, Susan entered her first Iditarod ... a ~1,000-mile (1,600 km) sled dog race across the Alaskan wilderness. She finished 19th. The following year, she was part of an expedition that took a team of sled dogs to the summit of Denali, the highest mountain in North America.(p)Susan spent every day, all day, with her dogs. She got to know their individual personalities, strengths, and weaknesses. Some of her competitors thought she pampered them too much.(p)In 1985, Susan was racing (and leading) the Iditarod when a moose attacked her team, killing two of her dogs and injuring 13 others. She withdrew from the race. That year, Libby Riddles became the first woman to win the Iditarod.(p)Susan returned in 1986 ... and won. Then she won again in 1987, and again in 1988. She finished second in 1989, then won again in 1990. (n)(n)During those years, an amazing and popular T-shirt in Alaska read ... \"Alaska: Where Men are Men and Women Win the Iditarod.\"",
+        "sources": [
+          "https://achievement.org/achiever/susan-butcher/",
+          "https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/butcher-susan-1954",
+          "https://www.npr.org/2006/08/07/5624485/a-dog-sled-champs-battle-with-cancer"
+        ]
+      },
+      {
+        "id": "2026-12-26-smong",
+        "title": "Smong",
+        "name": "Meulaboh, Sumatra, Indonesia",
+        "orangeText": "Birthplace of Teuku Umar, a hero of the Aceh War.",
+        "showTriviaPicture": "./assets/December26/simeulue1.jpeg",
+        "credit": "KITLV / CC BY 4.0",
+        "p2": "./assets/December26/simeulue2.jpeg",
+        "c2": "Abimanyu S. Aji / CC BY-SA 4.0",
+        "p3": "./assets/December26/simeulue2.jpeg",
+        "c3": "Abimanyu S. Aji / CC BY-SA 4.0",
+        "p4": "./assets/December26/simeulue3.jpeg",
+        "c4": "Philip A. McDaniel / U.S. Navy",
+        "lat": 4.1333,
+        "lng": 96.1167,
+        "labelLat": 35,
+        "labelLng": 120,
+        "trivia": "On January 4, 1907, a powerful earthquake struck the Indonesian island of Simeulue, ~100 miles south of Meulaboh, off the western coast of Sumatra. The sea pulled back from the shore ... and then came the enormous wave. Entire villages were swept away. It is believed that thousands of islanders perished.(p)The survivors began teaching their children about what had happened. They incorporated the story into poems, songs, and even the lullabies they sang to their children at night. They called it \"smong\" ... their word for a tsunami. \"Anga linon ne mali, uwek suruik sahuli / Maheya mihawali, fano me singa tenggi\" ... \"if the shaking is strong and the water recedes, go at once to higher ground.\" It was set to a rhyme, and taught to children. For nearly 100 years, mothers and grandmothers passed the story down. (p)Today, December 26, 2004, a magnitude 9.1 earthquake struck off the coast of Simeulue. When the sea pulled back, people began shouting \"Smong! Smong!\" Families abandoned their homes and ran uphill. There was no official tsunami warning, and in some villages, they had only minutes to escape.(p)The Indian Ocean tsunami devastated coasts thousands of miles away, all the way to Africa. But on this island of ~80,000 people, where generations of children had grown up listening to a lullaby about a tsunami, 99.99% of them survived.",
+        "sources": [
+          "https://theworld.org/stories/2024/12/27/some-people-on-indonesias-simeulue-island-relied-on-folklore-to-escape-the-2004-tsunami",
+          "https://seasia.co/2025/07/12/smong-simeulue-aceh-2004-tsunami",
+          "https://en.wikipedia.org/wiki/Smong"
+        ]
+      },
+      {
+        "id": "2026-12-26-fruitcake",
+        "title": "Mostly Zero Plums",
+        "name": "Cape Adare, Antarctica",
+        "orangeText": "Home to the world's largest Adélie penguin rookery.",
+        "showTriviaPicture": "./assets/December26/cake1.jpeg",
+        "credit": "Rock Recipes",
+        "p2": "./assets/December26/cake2.jpeg",
+        "c2": "Lord Byron's Kitchen",
+        "p3": "./assets/December26/cake3.jpeg",
+        "c3": "Smithsonian Magazine",
+        "p4": "./assets/December26/cake4.jpeg",
+        "c4": "The Detroit News",
+        "lat": -71.2963,
+        "lng": 170.0895,
+        "labelLat": 25,
+        "labelLng": -178,
+        "trivia": "Fruitcake has been a European tradition for at least 800 years, but this unholy food probably goes back much further than that. 2,000 years ago, the ancient Romans made a mixture of barley, pomegranate seeds, pine nuts, and raisins, soaked in honeyed wine ... and used it to stuff sausages. By the Middle Ages, bakers in Siena, Italy, were making a dense cake called 'panforte' using honey, nuts, fruit, and spices. These were expensive ingredients, so these cakes were a special treat.(p)Around the 1500s and 1600s, sugar became increasingly available in Europe. The English loved rich cakes and filled them with dried and candied fruits. They called them 'plum cakes', even though they mostly had zero plums. (p)Along the way, fruitcake has somehow appeared in the strangest places ... In 2017, explorers in Antarctica found a fruitcake, probably 106 years old, in a hut used by explorers in 1911. Apparently, it was as edible in 2017 as it was in 1911, which is to say, not edible, because neither time did anyone try to eat it.(p)That doesn't win as the oldest fruitcake though. That might go to a woman named Fidelia Ford, who baked a fruitcake in 1878. She died the next year, and nobody could bring themselves to eat it, so her family has passed it down to each other, for generations. In December 2003, Jay Leno took a bite of Fidelia's 125-year-old fruitcake on The Tonight Show.(n)(n)\"It needs more time.\"",
+        "sources": [
+          "https://nzaht.org/century-old-fruitcake/",
+          "https://www.nationalgeographic.com/adventure/article/antarctica-fruitcake-scott-terra-nova",
+          "https://www.cbsnews.com/news/maybe-he-shouldve-let-it-breathe"
+        ]
+      }
+    ],
+    "globeOverlays": [
+      {
+        "kind": "dot",
+        "lat": 61.2181,
+        "lng": -149.9003,
+        "radiusKm": 25,
+        "color": "#ffd84a",
+        "step": 0
+      },
+      {
+        "kind": "line",
+        "points": [
+          [
+            61.2181,
+            -149.9003
+          ],
+          [
+            61.99,
+            -151.4
+          ],
+          [
+            62.09,
+            -152.73
+          ],
+          [
+            62.956,
+            -155.596
+          ],
+          [
+            64.739,
+            -155.487
+          ],
+          [
+            64.733,
+            -156.927
+          ],
+          [
+            64.327,
+            -158.722
+          ],
+          [
+            63.873,
+            -160.788
+          ],
+          [
+            64.334,
+            -161.154
+          ],
+          [
+            64.932,
+            -161.157
+          ],
+          [
+            64.681,
+            -163.406
+          ],
+          [
+            64.5011,
+            -165.4064
+          ]
+        ],
+        "color": "#ffd84a",
+        "arrow": true,
+        "duration": 0,
+        "step": 0
+      },
+      {
+        "kind": "pointer",
+        "lat": 64.739,
+        "lng": -155.487,
+        "label": "The Iditarod",
+        "bounce": false,
+        "story": 3,
+        "step": 0
+      },
+      {
+        "kind": "timing",
+        "story": 3,
+        "leadMs": 0
+      },
+      {
+        "kind": "ripple",
+        "lat": 3.316,
+        "lng": 95.854,
+        "radiusKm": 700,
+        "periodMs": 3200,
+        "story": 4,
+        "step": 0
+      }
+    ],
+    "readOrder": [
+      "2026-12-26-babbage",
+      "2026-12-26-somerville",
+      "2026-12-26-butcher",
+      "2026-12-26-smong",
+      "2026-12-26-fruitcake"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}
