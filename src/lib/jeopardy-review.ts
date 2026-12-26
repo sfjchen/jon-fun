@@ -4,6 +4,7 @@
  */
 
 import type { JeopardyBoard } from '@/lib/jeopardy-core'
+import type { Site } from '@/lib/gated-sites'
 
 export const PRICES = [300, 400, 500] as const
 
@@ -26,6 +27,11 @@ export interface ReviewPerson {
 export interface ReviewDoc {
   people: ReviewPerson[]
 }
+
+/**
+ * Returns the gated site a board belongs to, whose password and API its review page uses.
+ */
+export const siteOf = (slug: string): Site => (slug.startsWith('sibbos-') ? 'sibbos' : 'goonies')
 
 /**
  * Returns the card on the board for a person's price: the approved card, else the first card not cut.

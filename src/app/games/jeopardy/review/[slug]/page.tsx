@@ -11,7 +11,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ensureSyncIdentity, getEffectiveUserId } from '@/lib/syncIdentity'
-import { PRICES, pickFor, type ReviewCard, type ReviewDoc, type ReviewPerson } from '@/lib/jeopardy-review'
+import { PRICES, pickFor, siteOf, type ReviewCard, type ReviewDoc, type ReviewPerson } from '@/lib/jeopardy-review'
 
 type Status = 'loading' | 'locked' | 'missing' | 'ready'
 
@@ -19,7 +19,8 @@ type Status = 'loading' | 'locked' | 'missing' | 'ready'
 const has = (p: ReviewPerson, pr: number) => p.cards.some((c) => c.price == pr && c.st == 'ok')
 
 /** Returns a draft as text that stays the same when the database reorders its keys. */
-const stable = (d: ReviewDoc) => JSON.stringify(d.people.map((p) => [p.name, !!p.off, p.cards.map((c) => [c.id, c.q, c.a, c.price, c.st])]))
+const stable = (d: ReviewDoc) =>
+  JSON.stringify(d.people.map((p) => [p.name, !!p.off, p.cards.map((c) => [c.id, c.q, c.a, c.price, c.st])]))
 
 const btn = 'rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
 const field =
@@ -30,6 +31,7 @@ const field =
  */
 export default function JeopardyReviewPage() {
   const slug = useParams<{ slug: string }>()?.slug || ''
+  const site = siteOf(slug)
   const [status, setStatus] = useState<Status>('loading')
   const [doc, setDoc] = useState<ReviewDoc | null>(null)
   const [title, setTitle] = useState('')
@@ -47,7 +49,7 @@ export default function JeopardyReviewPage() {
     ;(async () => {
       await ensureSyncIdentity().catch(() => {})
       uid.current = getEffectiveUserId()
-      const r = await fetch(`/api/goonies/jeopardy?slug=${slug}&userId=${encodeURIComponent(uid.current)}`)
+      const r = await fetch(`/api/${site}/jeopardy?slug=${slug}&userId=${encodeURIComponent(uid.current)}`)
       if (dead) return
       if (r.status == 401) return setStatus('locked')
       if (!r.ok) return setStatus('missing')
@@ -61,7 +63,7 @@ export default function JeopardyReviewPage() {
     return () => {
       dead = true
     }
-  }, [slug])
+  }, [slug, site])
 
   // Posts the draft 1 save at a time, again if it changed meanwhile, and on a version clash takes the server's copy.
   const push = useCallback(async () => {
@@ -71,12 +73,13 @@ export default function JeopardyReviewPage() {
     while (sent != docRef.current) {
       sent = docRef.current
       setSaving('Saving…')
-      const r: Response | null = await fetch('/api/goonies/jeopardy', {
+      const r: Response | null = await fetch(`/api/${site}/jeopardy`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ slug, userId: uid.current, version: ver.current, doc: sent }),
       }).catch(() => null)
-      const j: { version: number; doc?: ReviewDoc } | null = r?.ok || r?.status == 409 ? await r.json().catch(() => null) : null
+      const j: { version: number; doc?: ReviewDoc } | null =
+        r?.ok || r?.status == 409 ? await r.json().catch(() => null) : null
       if (r?.status == 409 && j?.doc) {
         ver.current = j.version
         // an earlier save that landed without its answer arriving is still mine, so the newer edits go on top of it
@@ -98,7 +101,7 @@ export default function JeopardyReviewPage() {
       }
     }
     busy.current = false
-  }, [slug])
+  }, [slug, site])
 
   // Applies a change to 1 person and saves shortly after the last edit.
   const edit = useCallback(
@@ -115,30 +118,30 @@ export default function JeopardyReviewPage() {
     [push],
   )
 
-  if (status == 'loading') return <p className="text-ink-muted p-8 text-center">Loading…</p>
+  if (status == 'loading') return <p className="p-8 text-center text-ink-muted">Loading…</p>
   if (status == 'locked')
     return (
-      <p className="text-ink-text p-8 text-center">
-        Enter the Tahoe password at{' '}
-        <a className="underline" href="/goonies">
-          sfjc.dev/goonies
+      <p className="p-8 text-center text-ink-text">
+        Enter the {site == 'sibbos' ? 'Sibbos' : 'Tahoe'} password at{' '}
+        <a className="underline" href={`/${site}`}>
+          sfjc.dev/{site}
         </a>{' '}
         first, then reload.
       </p>
     )
   if (status == 'missing' || !doc)
-    return <p className="text-ink-text p-8 text-center">This draft isn&apos;t on this device&apos;s sync account.</p>
+    return <p className="p-8 text-center text-ink-text">This draft isn&apos;t on this device&apos;s sync account.</p>
 
   const on = doc.people.filter((p) => !p.off)
   const total = on.length * PRICES.length
   const left = on.flatMap((p) => PRICES.filter((pr) => !has(p, pr)).map((pr) => `p-${p.name}-${pr}`))
 
   return (
-    <div className="bg-ink-bg text-ink-text mx-auto max-w-3xl px-3 pb-24">
-      <header className="border-ink-border bg-ink-bg sticky top-0 z-10 border-b py-3">
+    <div className="mx-auto max-w-3xl bg-ink-bg px-3 pb-24 text-ink-text">
+      <header className="sticky top-0 z-10 border-b border-ink-border bg-ink-bg py-3">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="mr-auto text-xl font-bold">Review: {title}</h1>
-          <span className="text-ink-muted text-sm">{saving}</span>
+          <span className="text-sm text-ink-muted">{saving}</span>
           {left[0] && (
             <button
               className={`${btn} border-ink-accent font-semibold`}
@@ -151,8 +154,9 @@ export default function JeopardyReviewPage() {
             Play board
           </Link>
         </div>
-        <p className="text-ink-muted mt-1 text-sm">
-          {total - left.length}/{total} approved. Tap any question or answer to edit it. Unapproved prices play the first card not cut.
+        <p className="mt-1 text-sm text-ink-muted">
+          {total - left.length}/{total} approved. Tap any question or answer to edit it. Unapproved prices play the
+          first card not cut.
           <label className="ml-3 whitespace-nowrap">
             <input type="checkbox" checked={showCuts} onChange={(e) => setShowCuts(e.target.checked)} /> Show cuts
           </label>
@@ -176,7 +180,7 @@ export default function JeopardyReviewPage() {
         <section key={p.name} id={`p-${p.name}`} className="scroll-mt-40 pt-6">
           <div className="flex items-center gap-3">
             <h2 className="text-2xl font-bold">{p.name}</h2>
-            <label className="text-ink-muted text-sm">
+            <label className="text-sm text-ink-muted">
               <input type="checkbox" checked={!p.off} onChange={() => edit(pi, (x) => ({ ...x, off: !x.off }))} /> On
               the board
             </label>
@@ -186,7 +190,10 @@ export default function JeopardyReviewPage() {
                 onClick={() =>
                   edit(pi, (x) => {
                     const ids = PRICES.filter((pr) => !has(x, pr)).map((pr) => pickFor(x, pr)?.id)
-                    return { ...x, cards: x.cards.map((c) => (ids.includes(c.id) && c.q && c.a ? { ...c, st: 'ok' as const } : c)) }
+                    return {
+                      ...x,
+                      cards: x.cards.map((c) => (ids.includes(c.id) && c.q && c.a ? { ...c, st: 'ok' as const } : c)),
+                    }
                   })
                 }
               >
@@ -227,14 +234,17 @@ function Price(props: {
   return (
     <div id={`p-${p.name}-${pr}`} className="scroll-mt-40 pt-4">
       <div className="flex items-baseline gap-2">
-        <h3 className="text-ink-accent text-lg font-bold">${pr}</h3>
-        {!showCuts && cuts > 0 && <span className="text-ink-muted text-xs">{cuts} cut</span>}
+        <h3 className="text-lg font-bold text-ink-accent">${pr}</h3>
+        {!showCuts && cuts > 0 && <span className="text-xs text-ink-muted">{cuts} cut</span>}
         <button
-          className="text-ink-muted ml-auto text-sm underline"
+          className="ml-auto text-sm text-ink-muted underline"
           onClick={() =>
             edit((x) => ({
               ...x,
-              cards: [...x.cards, { id: `u${Date.now().toString(36)}`, q: '', a: '', src: 'Added by Jon', price: pr, st: '' }],
+              cards: [
+                ...x.cards,
+                { id: `u${Date.now().toString(36)}`, q: '', a: '', src: 'Added by Jon', price: pr, st: '' },
+              ],
             }))
           }
         >
@@ -244,9 +254,9 @@ function Price(props: {
       {cards.map((c) => (
         <div
           key={c.id}
-          className={`mt-2 rounded-xl border p-3 ${c.st == 'ok' ? 'border-ink-accent bg-ink-paper border-2' : 'border-ink-border'} ${c.st == 'cut' ? 'opacity-40' : ''}`}
+          className={`mt-2 rounded-xl border p-3 ${c.st == 'ok' ? 'border-2 border-ink-accent bg-ink-paper' : 'border-ink-border'} ${c.st == 'cut' ? 'opacity-40' : ''}`}
         >
-          <label className="text-ink-muted block text-xs">
+          <label className="block text-xs text-ink-muted">
             Question
             <textarea
               className={`${field} field-sizing-content resize-none`}
@@ -256,7 +266,7 @@ function Price(props: {
               onChange={(e) => set(c.id, { q: e.target.value })}
             />
           </label>
-          <label className="text-ink-muted mt-2 block text-xs">
+          <label className="mt-2 block text-xs text-ink-muted">
             Answer
             <input
               className={`${field} font-semibold`}
@@ -265,7 +275,7 @@ function Price(props: {
               onChange={(e) => set(c.id, { a: e.target.value })}
             />
           </label>
-          {c.src && <p className="text-ink-muted mt-1 text-xs">{c.src}</p>}
+          {c.src && <p className="mt-1 text-xs text-ink-muted">{c.src}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <button className={btn} onClick={() => set(c.id, { st: c.st == 'ok' ? '' : 'ok' })}>
               {c.st == 'ok' ? '✓ Approved' : 'Approve'}
@@ -284,7 +294,7 @@ function Price(props: {
                 </option>
               ))}
             </select>
-            {live?.id == c.id && <span className="text-ink-muted text-xs">On the board</span>}
+            {live?.id == c.id && <span className="text-xs text-ink-muted">On the board</span>}
           </div>
         </div>
       ))}
