@@ -315,6 +315,10 @@
 body:has(.orb-night.sibbos) [data-home-row] {
   display: none;
 }
+/* The shell paints this theme's white inline. */
+body > div:has(.orb-night.sibbos) {
+  background-color: #fcf9f4 !important;
+}
 .orb-night.sibbos {
   --deep: #8c3838;
   --tint: #faf6f0;
