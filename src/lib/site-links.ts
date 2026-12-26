@@ -106,7 +106,7 @@ export const HOME_ITEMS: GameCardGame[] = [
   {
     id: 'sibbos',
     title: 'Sibbos Christmas',
-    description: 'Our Secret Santa, Christmas games, films and photos',
+    description: 'Our Christmas games, films and photos',
     icon: `${nb}/goonies.svg`,
     href: 'https://sfjc.dev/sibbos/index.html',
     available: true,

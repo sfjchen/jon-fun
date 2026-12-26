@@ -76,7 +76,7 @@ const nextConfig = {
         { source: '/maddie/:path*', destination: 'https://maddie-wedding.vercel.app/:path*' },
         /** The Goonies Christmas games, a static site in its own project. Its live votes use /api/goonies. */
         { source: '/goonies/:path*', destination: 'https://goonies-seven.vercel.app/:path*' },
-        /** The sibbos Christmas games and Secret Santa, a static site in its own project. Its votes use /api/sibbos. */
+        /** The sibbos Christmas games, a static site in its own project. Its votes use /api/sibbos. */
         { source: '/sibbos/:path*', destination: 'https://sibbos.vercel.app/:path*' },
         /** The spring break 2027 trip planner, a static page plus 1 API in its own project (~/dev/spring-trip). */
         { source: '/trip/:path*', destination: 'https://spring-trip-kappa.vercel.app/:path*' },
