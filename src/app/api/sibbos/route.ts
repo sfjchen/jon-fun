@@ -7,6 +7,6 @@ import { votesRoute } from '@/lib/gated-routes'
 
 export const { GET, POST } = votesRoute(
   'sibbos',
-  ['Rebecca', 'Khanh', 'Emily', 'Maddie', 'Cathy', 'Michael', 'Jon', 'Aditri', 'Eddie'],
+  ['Rebecca', 'Emily', 'Maddie', 'Cathy', 'Michael', 'Jon', 'Aditri', 'Eddie'],
   true,
 )
