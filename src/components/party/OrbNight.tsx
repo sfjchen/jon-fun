@@ -2,9 +2,12 @@
 
 /**
  * Orb Night: group trivia in the Daily Orbs format. Everyone joins by PIN on their own phone and solves the same
- * puzzle at once, and ?tv=PIN is a shared screen with the clock, clues and standings but no seat.
+ * puzzle at once, and ?tv=PIN is a shared screen with the clock, clues and standings but no seat. ?look=sibbos is the same
+ * game inside the Sibbos Christmas page (site/index.html there opens it in a frame): that site's style, its own invite
+ * link and, with its password cookie, its own set. That page passes the player's ?name= along.
  */
 
+import { useSearchParams } from 'next/navigation'
 import QRCode from 'qrcode'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { partyFetch, PARTY_NAME_MAX_LEN, sessionKeys } from '@/lib/party/constants'
@@ -234,11 +237,11 @@ function Answers({ orbs }: { orbs: OrbState }) {
   )
 }
 
-/** Shows the join link as a QR code with a copy button. */
-function Invite({ pin }: { pin: string }) {
+/** Shows the join link as a QR code with a copy button. From the Sibbos page the link opens the game there. */
+function Invite({ pin, sibbos }: { pin: string; sibbos: boolean }) {
   const [qr, setQr] = useState('')
   const [copied, setCopied] = useState(false)
-  const url = `${window.location.origin}/games/orb-night?pin=${pin}`
+  const url = `${window.location.origin}${sibbos ? '/sibbos/index.html#orbs=' : '/games/orb-night?pin='}${pin}`
   useEffect(() => {
     QRCode.toDataURL(url, { margin: 1, width: 360 })
       .then(setQr)
@@ -275,13 +278,15 @@ function Invite({ pin }: { pin: string }) {
 export default function OrbNight() {
   const [data, setData] = useState<Data | null>(null)
   const [tv, setTv] = useState<string | null>(null)
+  const sibbos = useSearchParams().get('look') === 'sibbos'
+  const base = `orb-night sticky-page ${sibbos ? 'sibbos' : ''}`
 
   const onPayload = useCallback((raw: unknown) => {
     const d = raw as Omit<Data, 'skew'> | null
     if (d?.room && d.orbs) setData({ ...d, skew: d.orbs.now - Date.now() })
   }, [])
-  const lobby = usePartyLobby('orbs', onPayload)
-  const { playerId, setPlayerId, clientReady, pinInput, setPinInput, error, setError, loadOnce } = lobby
+  const lobby = usePartyLobby('orbs', onPayload, sibbos ? 'sibbos' : undefined)
+  const { playerId, setPlayerId, clientReady, pinInput, setPinInput, setNameInput, error, setError, loadOnce } = lobby
 
   /* Reads the invite: ?pin= fills the join form and ?tv= opens the shared screen. */
   useEffect(() => {
@@ -289,7 +294,9 @@ export default function OrbNight() {
     const q = new URLSearchParams(window.location.search)
     const pin = q.get('pin')
     const screen = q.get('tv')
+    const name = q.get('name')?.slice(0, PARTY_NAME_MAX_LEN)
     const id = setTimeout(() => {
+      if (name) setNameInput(name)
       if (screen && /^\d{4}$/.test(screen)) setTv(screen)
       else if (pin && /^\d{4}$/.test(pin) && sessionStorage.getItem(sessionKeys('orbs').pin) !== pin) {
         /* An invite to another room beats the seat this tab still holds in an old one. */
@@ -299,7 +306,7 @@ export default function OrbNight() {
       }
     })
     return () => clearTimeout(id)
-  }, [clientReady, setPinInput, setPlayerId])
+  }, [clientReady, setNameInput, setPinInput, setPlayerId])
 
   const room = data?.room
   const { startGame, playAgain } = usePartyRoomActions(room?.pin, playerId, loadOnce, setError)
@@ -320,8 +327,8 @@ export default function OrbNight() {
   /* Keeps the room in the address, so a refresh returns here and not to an older invite. */
   const seatPin = seated && !tv ? room?.pin : undefined
   useEffect(() => {
-    if (seatPin) window.history.replaceState(null, '', `?pin=${seatPin}`)
-  }, [seatPin])
+    if (seatPin) window.history.replaceState(null, '', `?${sibbos ? 'look=sibbos&' : ''}pin=${seatPin}`)
+  }, [seatPin, sibbos])
 
   /** Sends an action, then reloads the room, and returns the verdict when it was a guess. */
   const send: Send = async (body) => {
@@ -354,12 +361,12 @@ export default function OrbNight() {
     }).catch(() => setError('No connection, try again'))
     if (id !== playerId) return void loadOnce(room.pin)
     Object.values(sessionKeys('orbs')).forEach((k) => sessionStorage.removeItem(k))
-    window.location.assign('/games/orb-night')
+    window.location.assign(`/games/orb-night${sibbos ? '?look=sibbos' : ''}`)
   }
 
   if (!room || !orbs || !(tv || seated))
     return (
-      <main className="orb-night">
+      <main className={base}>
         <h1>Orb Night</h1>
         <div className="hero" aria-hidden>
           {COLORS.map((c) => (
@@ -416,12 +423,12 @@ export default function OrbNight() {
   const winners = orbs.standings.filter((s) => s.total === leader?.total && s.found === leader?.found)
 
   return (
-    <main className={`orb-night ${tv ? 'tv' : ''} ${phase === 'finished' ? '' : (p?.color ?? '')}`} data-phase={phase}>
+    <main className={`${base} ${tv ? 'tv' : ''} ${phase === 'finished' ? '' : (p?.color ?? '')}`} data-phase={phase}>
       {phase === 'lobby' && (
         <div className="columns">
           <section className="stack">
             <h1>Orb Night</h1>
-            <Invite pin={room.pin} />
+            <Invite pin={room.pin} sibbos={sibbos} />
             {host ? (
               <div className="stack">
                 <div className="row" role="group" aria-label="Puzzle set">
@@ -441,7 +448,17 @@ export default function OrbNight() {
                   Start with {data.players.length} {data.players.length === 1 ? 'player' : 'players'}
                 </button>
                 <p className="muted">
-                  Big screen: open <b>{`${window.location.host}/games/orb-night?tv=${room.pin}`}</b> on a TV or laptop.
+                  {sibbos ? (
+                    <>
+                      Big screen: on the TV, open Orb trivia on the Play tab, type <b>{room.pin}</b> and tap Show on the
+                      TV.
+                    </>
+                  ) : (
+                    <>
+                      Big screen: open <b>{`${window.location.host}/games/orb-night?tv=${room.pin}`}</b> on a TV or
+                      laptop.
+                    </>
+                  )}
                 </p>
               </div>
             ) : (

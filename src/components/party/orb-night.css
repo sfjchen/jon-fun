@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Patrick+Hand&display=swap');
 /* Orb Night: white table, 4 orb colors, and the round's own color on every control. */
 
 .orb-night {
@@ -310,6 +310,64 @@
 }
 .orb-night.tv .clock {
   font-size: 56px;
+}
+/* Inside the Sibbos Christmas page: its hand lettering, cream paper, ink pills and white cards, with no site chrome. */
+body:has(.orb-night.sibbos) [data-home-row] {
+  display: none;
+}
+.orb-night.sibbos {
+  --deep: #8c3838;
+  --tint: #faf6f0;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 19px;
+  letter-spacing: 0.01em;
+  color: #1a1a1a;
+  padding-top: 20px;
+}
+.orb-night.sibbos.tv {
+  font-size: 24px;
+}
+.orb-night.sibbos h1,
+.orb-night.sibbos h2,
+.orb-night.sibbos button,
+.orb-night.sibbos .pin {
+  font-weight: 400;
+}
+.orb-night.sibbos h1 {
+  font-size: clamp(38px, 8vw, 56px);
+}
+.orb-night.sibbos h2 {
+  font-size: 28px;
+}
+.orb-night.sibbos .muted {
+  color: #6b6359;
+}
+.orb-night.sibbos button,
+.orb-night.sibbos .link {
+  border-color: #1a1a1a;
+  border-radius: 999px;
+}
+.orb-night.sibbos button.main {
+  background: #1a1a1a;
+  color: #fff;
+}
+.orb-night.sibbos button.clue {
+  border-radius: 0;
+}
+.orb-night.sibbos input {
+  border-color: #1a1a1a;
+  border-radius: 12px;
+  background: #fff;
+}
+.orb-night.sibbos .options button {
+  background: #fff;
+}
+.orb-night.sibbos .chips li {
+  background: #fff;
+  border: 1px solid #e8e2da;
+}
+.orb-night.sibbos .bar {
+  background: #fcf9f4;
 }
 @keyframes orb-pop {
   from {

@@ -253,7 +253,10 @@ export function PageShell({ children }: PageShellProps) {
             className={`fixed top-[max(0.75rem,env(safe-area-inset-top))] left-2 z-50 ${chwaziMobile ? '' : 'rounded-full bg-[var(--ink-bg)]/85'}`}
           />
         ) : (
-          <div className="mx-auto flex w-full max-w-6xl flex-none justify-start px-2 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-4 md:pt-3">
+          <div
+            data-home-row
+            className="mx-auto flex w-full max-w-6xl flex-none justify-start px-2 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-4 md:pt-3"
+          >
             <HomeLink />
           </div>
         ))}

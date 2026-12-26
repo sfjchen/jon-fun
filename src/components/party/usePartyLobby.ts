@@ -14,8 +14,11 @@ function fetchError(e: unknown, fallback: string): string {
   return e instanceof Error ? e.message : fallback
 }
 
-/** Shared create/join lobby state + sessionStorage for Quip Clash, Fib It, Enough About You, Orb Night. */
-export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown) => void) {
+/**
+ * Shared create/join lobby state + sessionStorage for Quip Clash, Fib It, Enough About You, Orb Night. look names the
+ * site whose page the game is open in, if any.
+ */
+export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown) => void, look?: string) {
   const keys = sessionKeys(gameKind)
 
   const [pinInput, setPinInput] = useState('')
@@ -90,7 +93,7 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       const res = await partyFetch('/api/party/rooms', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ hostName: nameInput.trim(), gameKind }),
+        body: JSON.stringify({ hostName: nameInput.trim(), gameKind, look }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Create failed')
@@ -111,7 +114,7 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
     } finally {
       setLoading(false)
     }
-  }, [gameKind, loadOnce, nameInput, saveSession])
+  }, [gameKind, loadOnce, look, nameInput, saveSession])
 
   const joinRoom = useCallback(async () => {
     if (!nameInput.trim() || pinInput.length !== 4) {

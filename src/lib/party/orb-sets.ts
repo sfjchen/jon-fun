@@ -1,10 +1,31 @@
 /**
  * Holds the puzzle sets for Orb Night, the group version of the Daily Orbs format: 4 puzzles a set, 1 per color.
- * Server only, since it carries the answers.
+ * Server only, since it carries the answers. The Sibbos site has 1 more set about the family. This repo is public, so
+ * that set is a file on that site's private origin, and only rooms made on the site can see or play it.
  */
+import { env } from '@/lib/gated-sites'
 import type { OrbPuzzle } from './orbs'
 
-export const ORB_SETS: { name: string; puzzles: OrbPuzzle[] }[] = [
+type OrbSet = { name: string; puzzles: OrbPuzzle[] }
+
+const FAMILY_URL = 'https://sibbos.vercel.app/orbs.json'
+
+/**
+ * Returns the sets a room can play, by its settings: the public ones, then the family's for a Sibbos room. Throws when
+ * the family's cannot be read, so a room never slides onto another set in the middle of a game.
+ */
+export async function setsFor(settings: unknown): Promise<OrbSet[]> {
+  if ((settings as { site?: unknown } | null)?.site !== 'sibbos') return ORB_SETS
+  const res = await fetch(FAMILY_URL, {
+    headers: { 'x-sibbos-key': env('sibbos', 'KEY') },
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(5000),
+  })
+  if (!res.ok) throw new Error('Family set unavailable')
+  return [...ORB_SETS, ...((await res.json()) as OrbSet[])]
+}
+
+export const ORB_SETS: OrbSet[] = [
   {
     name: 'Set 1',
     puzzles: [

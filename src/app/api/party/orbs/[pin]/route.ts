@@ -5,9 +5,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateRoomPin } from '@/lib/poker'
-import { ORB_SETS } from '@/lib/party/orb-sets'
+import { setsFor } from '@/lib/party/orb-sets'
 import { ORB_GUESS_MAX, ORB_ROUNDS } from '@/lib/party/orbs'
-import { orbPuzzleAt, orbRoundDone, playOrb } from '@/lib/party/orbs-room'
+import { orbPuzzles, orbRoundDone, playOrb } from '@/lib/party/orbs-room'
 import { ownsSeat } from '@/lib/party/seat'
 import { transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
@@ -72,10 +72,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (room.host_id !== body.playerId) return fail('Host only', 403)
 
     if (body.action === 'set') {
-      if (room.phase !== 'lobby' || !ORB_SETS[body.set]) return fail('Pick a set in the lobby')
+      if (room.phase !== 'lobby' || !(await setsFor(room.settings))[body.set]) return fail('Pick a set in the lobby')
       const { error: failed } = await supabase
         .from('party_rooms')
-        .update({ settings: { set: body.set }, last_activity: now })
+        .update({ settings: { ...room.settings, set: body.set }, last_activity: now })
         .eq('pin', pin)
         .eq('phase', 'lobby')
       if (failed) throw failed
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (body.action === 'end') return await endRound()
     if (room.round_index >= ORB_ROUNDS) return await transitionRoom(pin, { phase: 'finished' }, now, room)
     const next = room.round_index + 1
-    const deadline = new Date(Date.now() + orbPuzzleAt(room, next)!.secs * 1000).toISOString()
+    const deadline = new Date(Date.now() + (await orbPuzzles(room))[next - 1]!.secs * 1000).toISOString()
     return await transitionRoom(pin, { phase: 'orbs_answer', round_index: next, deadline_at: deadline }, now, room)
   } catch {
     return fail('Something broke, try again', 500)

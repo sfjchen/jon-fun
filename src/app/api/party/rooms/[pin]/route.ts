@@ -10,8 +10,8 @@ import { seedQuiplashRound1 } from '@/lib/party/quiplash-start'
 import { seedFibbageGame } from '@/lib/party/fibbage-start'
 import { seedEayIntake } from '@/lib/party/eay-start'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
-import { ORB_SETS } from '@/lib/party/orb-sets'
-import { orbPuzzleAt, orbSetOf, orbState } from '@/lib/party/orbs-room'
+import { setsFor } from '@/lib/party/orb-sets'
+import { orbPuzzles, orbSetOf, orbState } from '@/lib/party/orbs-room'
 import { ownsSeat, seatToken } from '@/lib/party/seat'
 import { transitionRoom } from '@/lib/party/room'
 
@@ -252,7 +252,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
                 ? {
                     phase: 'orbs_answer',
                     round_index: 1,
-                    deadline_at: new Date(Date.now() + orbPuzzleAt(room, 1)!.secs * 1000).toISOString(),
+                    deadline_at: new Date(Date.now() + (await orbPuzzles(room))[0]!.secs * 1000).toISOString(),
                   }
                 : {
                     phase: 'eay_intake',
@@ -303,6 +303,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         if (room.host_id !== playerId) {
           return NextResponse.json({ error: 'Only host can reset' }, { status: 403 })
         }
+        const sets = room.game_kind === 'orbs' ? await setsFor(room.settings) : null
         return await transitionRoom(
           pin,
           {
@@ -311,7 +312,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             step_index: 0,
             deadline_at: null,
             /* Orb Night moves on to the next set, so a rematch never repeats a puzzle. */
-            ...(room.game_kind === 'orbs' ? { settings: { set: (orbSetOf(room) + 1) % ORB_SETS.length } } : {}),
+            ...(sets ? { settings: { ...room.settings, set: (orbSetOf(room, sets) + 1) % sets.length } } : {}),
           },
           now,
           room,

@@ -6,13 +6,29 @@ import { PARTY_MAX_PLAYERS_DEFAULT, PARTY_NAME_MAX_LEN } from '@/lib/party/const
 import { seatToken } from '@/lib/party/seat'
 import { ORB_MAX_PLAYERS } from '@/lib/party/orbs'
 import type { PartyGameKind } from '@/lib/party/types'
+import { ORB_SETS, setsFor } from '@/lib/party/orb-sets'
+import { siteToken } from '@/lib/gated-sites'
 
 const KINDS: PartyGameKind[] = ['quiplash', 'fibbage', 'eay', 'orbs']
+
+/**
+ * Returns a new room's settings. An Orb Night room made on the Sibbos site, by a browser with that site's password
+ * cookie, may play the family's own set and starts on it.
+ */
+async function startSettings(request: NextRequest, gameKind: string, look: unknown) {
+  if (gameKind !== 'orbs' || look !== 'sibbos') return {}
+  if (request.cookies.get('sibbos')?.value !== (await siteToken('sibbos'))) return {}
+  const family = { site: 'sibbos' }
+  return setsFor(family).then(
+    (sets) => ({ ...family, set: sets.length > ORB_SETS.length ? ORB_SETS.length : 0 }),
+    () => ({}),
+  )
+}
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { hostName, gameKind } = body as { hostName?: string; gameKind?: string }
+    const { hostName, gameKind, look } = body as { hostName?: string; gameKind?: string; look?: unknown }
 
     if (!hostName || typeof hostName !== 'string' || hostName.trim().length === 0) {
       return NextResponse.json({ error: 'Host name is required' }, { status: 400 })
@@ -27,6 +43,7 @@ export async function POST(request: NextRequest) {
 
     const hostId = uuidv4()
     const now = new Date().toISOString()
+    const settings = await startSettings(request, gameKind, look)
     let finalPin: string | null = null
 
     for (let attempt = 0; attempt < 8 && !finalPin; attempt++) {
@@ -42,7 +59,7 @@ export async function POST(request: NextRequest) {
           round_index: 0,
           step_index: 0,
           deadline_at: null,
-          settings: {},
+          settings,
           version: 0,
           max_players: gameKind === 'orbs' ? ORB_MAX_PLAYERS : PARTY_MAX_PLAYERS_DEFAULT,
           created_at: now,

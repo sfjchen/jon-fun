@@ -33,16 +33,31 @@ export function loginRoute(site: Site) {
   }
 }
 
+const LETTERS = ['A', 'B', 'C', 'D'] as const
+
 /**
- * Returns the GET and POST handlers of a site's live votes, for the voters in names.
+ * Returns the GET and POST handlers of a site's live votes, for the voters in names. With seat on, the room also takes
+ * hot seat cards (h<question>:<name>), which everyone answers with a letter: the named person for themselves, the rest
+ * guessing.
  */
-export function votesRoute(site: Site, names: readonly [string, ...string[]]) {
+export function votesRoute(site: Site, names: readonly [string, ...string[]], seat = false) {
   const room = `${site}_room`,
     votes = `${site}_votes`
   const name = z.enum(names)
   const schema = z.discriminatedUnion('op', [
-    z.object({ op: z.literal('vote'), round: z.number().int(), voter: name, choice: z.enum([...names, 'Skip']) }),
-    z.object({ op: z.literal('card'), card: z.string().regex(/^(?:[la]\d{1,3}|c:[^<>\n]{1,160})$/) }),
+    z.object({
+      op: z.literal('vote'),
+      round: z.number().int(),
+      voter: name,
+      choice: z.enum([...names, 'Skip', ...(seat ? LETTERS : [])]),
+    }),
+    z.object({
+      op: z.literal('card'),
+      card: z
+        .string()
+        .regex(/^(?:[la]\d{1,3}|c:[^<>\n]{1,160}|h\d{1,3}:\w{1,20})$/)
+        .refine((c) => c[0] != 'h' || (seat && names.includes(c.split(':')[1]!))),
+    }),
     z.object({ op: z.literal('reveal'), reveal: z.boolean() }),
     z.object({ op: z.literal('reset') }),
   ])

@@ -1,7 +1,7 @@
 /** Checks Orb Night's judging and that every puzzle set can be played as written. */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ORB_SETS } from '../src/lib/party/orb-sets'
+import { ORB_SETS, setsFor } from '../src/lib/party/orb-sets'
 import { EMPTY_RUN, judgeOrb, ORB_ROUNDS, orbGoals, orbsOf, orbView, runOver, type OrbRun } from '../src/lib/party/orbs'
 
 const puzzles = ORB_SETS.flatMap((s) => s.puzzles)
@@ -27,6 +27,16 @@ test('every set has 4 colors, reachable goals and answers that judge as right fo
     assert.equal(orbsOf(p, run), 3, p.title)
     assert.ok(runOver(p, run))
   }
+})
+
+test('only a Sibbos room gets the family set, and a failed read is an error instead of another set', async () => {
+  const real = globalThis.fetch
+  globalThis.fetch = async () => Response.json([{ name: 'Family', puzzles: [] }])
+  assert.equal((await setsFor({})).length, ORB_SETS.length)
+  assert.equal((await setsFor({ site: 'sibbos' })).at(-1)!.name, 'Family')
+  globalThis.fetch = async () => new Response('', { status: 404 })
+  await assert.rejects(setsFor({ site: 'sibbos' }))
+  globalThis.fetch = real
 })
 
 test('3 misses end a puzzle and keep its orbs, and a repeated guess is free', () => {

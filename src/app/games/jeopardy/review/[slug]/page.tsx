@@ -22,7 +22,8 @@ const has = (p: ReviewPerson, pr: number) => p.cards.some((c) => c.price == pr &
 const stable = (d: ReviewDoc) =>
   JSON.stringify(d.people.map((p) => [p.name, !!p.off, p.cards.map((c) => [c.id, c.q, c.a, c.price, c.st])]))
 
-const btn = 'rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
+const btn =
+  'inline-flex min-h-10 items-center rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
 const field =
   'mt-0.5 block w-full rounded-lg border border-ink-border bg-white px-2 py-1.5 text-base text-ink-text outline-none focus:border-ink-accent'
 
@@ -137,7 +138,7 @@ export default function JeopardyReviewPage() {
   const left = on.flatMap((p) => PRICES.filter((pr) => !has(p, pr)).map((pr) => `p-${p.name}-${pr}`))
 
   return (
-    <div className="mx-auto max-w-3xl bg-ink-bg px-3 pb-24 text-ink-text">
+    <div className="sticky-page mx-auto max-w-3xl bg-ink-bg pb-24 text-ink-text sm:px-3">
       <header className="sticky top-0 z-10 border-b border-ink-border bg-ink-bg py-3">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="mr-auto text-xl font-bold">Review: {title}</h1>
@@ -154,7 +155,7 @@ export default function JeopardyReviewPage() {
             Play board
           </Link>
         </div>
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-sm leading-tight text-ink-muted">
           {total - left.length}/{total} approved. Tap any question or answer to edit it. Unapproved prices play the
           first card not cut.
           <label className="ml-3 whitespace-nowrap">

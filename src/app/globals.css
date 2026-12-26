@@ -982,3 +982,12 @@ html.notebook-theme-root {
     animation: none;
   }
 }
+
+/* The page shell hides sideways overflow, which also stops sticky bars from sticking. Pages that keep a bar in view
+   clip instead. */
+html:has(.sticky-page),
+body:has(.sticky-page),
+body > div:has(.sticky-page) {
+  overflow-x: clip;
+  overflow-y: visible;
+}

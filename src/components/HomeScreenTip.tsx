@@ -46,6 +46,7 @@ export function HomeScreenTip() {
 
   useEffect(() => {
     /* Marks it done inside the Home Screen app, else opens it after a beat when due on an iPhone. */
+    if (window.top !== window.self) return // a game framed in another page is not worth a Home Screen icon
     const nav = navigator as Navigator & { standalone?: boolean }
     if (nav.standalone || window.matchMedia('(display-mode: standalone)').matches) {
       saveTip({ ...readTip(), done: true })
